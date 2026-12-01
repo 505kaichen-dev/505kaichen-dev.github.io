@@ -3,17 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人才庫與編隊｜AI Squad</title>
-<meta name="description" content="保存模型設定，依任務安排不同職位">
+<title>團隊｜AI Squad 使用手冊</title>
+<meta name="description" content="AI Squad 使用手冊：團隊">
 <link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../workshop.css?v=3">
+<link rel="stylesheet" href="../../guide/manual.css">
 <script defer src="../../data/releases.js"></script>
 <script defer src="../../site.js"></script>
 </head>
-<body>
+<body class="workshop">
 <!-- [COVER] 1200x630 guide/image/cover.png，黑髮後梳、戴黑框眼鏡的成年男性五月五在桌前攤開任務筆記，指向第一步。成熟日系漫畫，石墨 #20262D、深藍 #26394D、紙白 #F3F1EA、琥珀 #ECA84A。 -->
 <a class="skip" href="#main">跳到主內容</a>
 <header class="bar"><div class="wrap top"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">AS</span> AI SQUAD</a><nav aria-label="主要導覽"><a href="../../index.html">產品介紹</a><a aria-current="page" href="../../guide/index.html">使用手冊</a><a href="../../releases/index.html">Release Notes</a><a href="../../download/index.html">下載</a></nav></div></header>
-<main id="main"><div class="wrap manual"><aside><a class="eyebrow" href="../index.html">使用手冊</a><nav aria-label="手冊章節"><a href="../start/index.html">啟動與環境</a><a href="../first-mission/index.html">第一次任務</a><a href="../compare/index.html">對話與多家比對</a><a href="../squad/index.html" aria-current="page">人才庫與編隊</a><a href="../missions/index.html">派工、審查與撤銷</a><a href="../files/index.html">附件與本機知識庫</a><a href="../resources/index.html">權限、額度與接續</a><a href="../upgrade/index.html">更新與搬移</a></nav></aside><article><p class="eyebrow">適用版本 0.11.0</p><h1>人才庫與編隊</h1><p class="lede">保存模型設定，依任務安排不同職位。</p><ol class="steps"><li><h2>建立隊員</h2><p>在「編隊」的人才庫新增隊員，填代號、CLI、模型和思考深度。0.10.0 起，職位放在編隊的位置上。</p></li><li><h2>安排四個位置</h2><p>小隊長統籌，執行者修改，支援者審查，偵察者查資料。同一位隊員可以排在多個位置。Antigravity CLI 可用的位置依 App 當前顯示。</p></li><li><h2>先試組隊精靈</h2><p>依用途、可用 CLI 和額度考量取得建議，查看每格理由再調整。按「加入編隊」後仍須按「儲存」。新任務會保存當時的編隊快照。</p></li></ol><nav class="chapter-nav" aria-label="上一章與下一章"><a class="btn" href="../compare/index.html">對話與多家比對</a><a class="btn" href="../missions/index.html">派工、審查與撤銷</a></nav></article></div></main>
+<main id="main">
+<div class="wrap manual manual-sync">
+  <aside>
+    <a class="eyebrow" href="../index.html">回手冊目錄</a>
+    <nav aria-label="手冊章節"><a href="../overview/index.html">這個 App 能做什麼</a>
+<a href="../quickstart/index.html">快速上手</a>
+<a href="../start/index.html">開始之前</a>
+<a href="../first-use/index.html">第一次使用</a>
+<a href="../compare/index.html">對話</a>
+<a href="../missions/index.html">任務</a>
+<a href="../squad/index.html" aria-current="page">團隊</a>
+<a href="../party/index.html">派對（娛樂）</a>
+<a href="../permissions/index.html">權限等級</a>
+<a href="../resources/index.html">額度與花費</a>
+<a href="../themes/index.html">主題</a>
+<a href="../privacy/index.html">資料與隱私</a>
+<a href="../faq/index.html">常見問題</a>
+<a href="../first-mission/index.html">第一次任務：NAS 演習</a>
+<a href="../files/index.html">附件與本機知識庫</a>
+<a href="../upgrade/index.html">更新與搬移</a></nav>
+  </aside>
+  <article>
+    <p class="kicker">App 手冊</p>
+    <h1>團隊</h1>
+    <div class="manual-prose"><p>在「團隊」分頁安排誰做什麼。</p>
+<ul>
+<li><strong>成員</strong>就是一組模型設定（CLI、模型、思考深度），沒有固定職位。</li>
+<li><strong>四個位置</strong>：統籌、執行、審查、查資料。把成員拖到位置上就排好了；同一位成員可以排在好幾個位置。</li>
+<li><strong>用途說明</strong>：點位置可以改這個位置的工作說明；空白就用標準說明。</li>
+<li>Antigravity CLI 無法把寫檔限制在專案資料夾內，所以不能排在執行、審查的位置。</li>
+<li>改完要按「儲存」才會寫入。可以存好幾組團隊、設一組為預設。</li>
+</ul></div>
+    <nav class="chapter-nav" aria-label="上一章與下一章"><a class="btn" href="../missions/index.html">上一章 · 任務</a><a class="btn" href="../party/index.html">下一章 · 派對（娛樂）</a></nav>
+  </article>
+</div>
+</main>
 <footer class="footer"><div class="wrap"><a href="../../index.html"><strong>AI Squad</strong></a><span>Kai 的獨立開發作品 · Windows Portable</span><p>AI Squad 與各 AI CLI 供應商無隸屬關係。</p></div></footer>
 <!--
 === 產圖移交摘要 ===

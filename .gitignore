@@ -3,6 +3,10 @@ _archive/
 **/_archive/
 handoffs/
 
+# Independent repositories at the workspace root
+/505kaichen-dev.github.io/
+/Live2D/
+
 # Windows metadata
 Thumbs.db
 Desktop.ini
