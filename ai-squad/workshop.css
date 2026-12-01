@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --ink: #241a32; --bg: #fff6df; --muted: #594d65; --line: #4a3756; --gold: #ffc577;
+  --purple: #633dc3; --orange: #ff995e;
+}
+body.workshop {
+  background: radial-gradient(#d8c7e033 1px, transparent 1px) 0 0 / 9px 9px, var(--bg);
+  color: var(--ink);
+}
+.workshop :focus-visible { outline-color: #633dc3; }
+.workshop .bar { background: #fff9ef; border-color: var(--ink); }
+.workshop .brand { letter-spacing: .05em; }
+.workshop .mark { background: var(--ink); color: #ffd49a; border: 0; border-radius: 7px; transform: rotate(-6deg); }
+.workshop .top nav a { color: var(--ink); }
+.workshop .top nav a:hover, .workshop .top nav a[aria-current] { color: #542bb3; text-decoration: underline; text-decoration-thickness: 2px; }
+.workshop .footer { background: #ede2ff; }
+.kicker { font-size: .9rem; font-weight: 800; color: #553393; margin: 0 0 .8rem; }
+.workshop h1 { font-weight: 950; }
+.workshop h2 { font-weight: 850; }
+.workshop .btn { border: 2px solid var(--ink); border-radius: .6rem; background: #fff9eb; color: var(--ink); }
+.workshop .btn:hover { box-shadow: 3px 3px 0 var(--ink); }
+.workshop .btn.primary { background: var(--purple); color: white; }
+.workshop .text-link, .workshop .release a { color: #4e248e; font-weight: 800; }
+.workbench { display: grid; grid-template-columns: .78fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem) clamp(3rem, 7vw, 6rem); }
+.work-title { position: relative; z-index: 1; }
+.work-title h1 { font-size: clamp(4rem, 9.1vw, 8.5rem); line-height: .87; letter-spacing: -.08em; color: var(--ink); margin: 0 0 .35em; }
+.work-title h1 span { display: block; font-size: clamp(1.65rem,3.1vw,3.3rem); line-height: 1.22; letter-spacing: -.04em; margin-top: .48em; }
+.work-art { position: relative; background: #fff9ef; padding: .5rem .5rem .1rem; border: 2px solid var(--ink); border-radius: 10px; transform: rotate(2deg); box-shadow: 9px 10px 0 #c2a9f5; }
+.work-art img { width: 100%; border-radius: 4px; }
+.work-art figcaption { font-weight: 800; padding: .65rem .55rem; }
+.origin { border-block: 2px solid var(--ink); background: #e9dafa; }
+.origin .wrap { display: grid; grid-template-columns: .7fr 1.4fr; gap: 2rem; padding-block: 2.4rem; }
+.origin h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); }
+.origin p { max-width: 50ch; font-size: 1.09rem; }
+.modes { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(3rem, 7vw, 6rem); align-items: start; scroll-margin-top: 1rem; }
+.mode { padding: clamp(1.3rem, 4vw, 2.6rem); border: 2px solid var(--ink); border-radius: 1rem; }
+.mode h2 { font-size: clamp(2.1rem, 4.7vw, 4.1rem); }
+.mission-note { background: #fffdf1; box-shadow: 7px 7px 0 #b6d2ae; }
+.party-note { background: #ffcf9c; box-shadow: 7px 7px 0 #b497ee; }
+.party-art { margin-top: 1.2rem; border: 2px solid var(--ink); border-radius: .55rem; overflow: hidden; background: #ede2ff; }
+.party-art img { width: 100%; }
+.bit { margin-top: 1.15rem; border-top: 1px solid var(--line); padding: .7rem 0 0; }
+.bit summary { cursor: pointer; font-weight: 850; }
+.bit p { margin-top: .55rem; }
+.bit .small { font-size: .92rem; color: var(--muted); }
+.closing { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-top: 2px dashed #bbaa9b; padding-block: clamp(2rem, 5vw, 4rem); align-items: start; }
+.new-note { background: #eee1ff; border: 2px solid var(--ink); border-radius: .75rem; padding: 1.25rem; }
+.diary-head { display: grid; grid-template-columns: 1fr .68fr; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+.diary-head img { border: 2px solid var(--ink); border-radius: .7rem; box-shadow: 6px 6px 0 #c2a9f5; }
+.diary-layout { display: grid; grid-template-columns: minmax(8rem, .8fr) minmax(0, 4fr); gap: clamp(1rem,5vw,5rem); padding-block: 1rem 3rem; }
+.workshop [data-version-nav] { align-self: start; grid-template-columns: repeat(auto-fit,minmax(4rem,1fr)); gap: .45rem; }
+.workshop [data-version-nav] a { border-radius: .5rem; background: #fffaf0; border: 1px solid #9f86ba; text-decoration: none; padding: .4rem .55rem; text-align: center; }
+.workshop [data-version-nav] a:hover { background: #e9dafa; }
+.workshop .release { border: 0; border-bottom: 1px dashed #ab8fb5; margin-bottom: 1.4rem; padding: 1.4rem; }
+.workshop .release h2 { font-size: clamp(1.6rem, 3vw, 2.65rem); }
+.workshop .release:target { outline: 2px solid #6b42bd; outline-offset: 2px; }
+.workshop .release:first-child, .workshop .release[data-feature] { border: 2px solid var(--ink); border-radius: .9rem; background: #f0e4ff; }
+.workshop .release[data-feature="party"] { background: #ffe0bc; }
+.workshop .release figure { margin-top: 1rem; }
+.workshop .release figure img { border-radius: .4rem; border: 1px solid var(--ink); }
+.workshop .release figcaption { color: var(--muted); margin-top: .4rem; font-size: .9rem; }
+.supply-stage { position: relative; margin-block: clamp(1.5rem,5vw,4rem); isolation: isolate; }
+.supply-scene { border: 2px solid var(--ink); border-radius: 1rem; overflow: hidden; background: #241626; }
+.supply-scene img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 42%; }
+.supply-card { position: absolute; inset: auto auto 1.6rem 1.6rem; max-width: min(33rem, 52%); padding: clamp(1rem,3vw,2rem); border: 2px solid var(--ink); border-radius: .85rem; background: #fff1d6; box-shadow: 7px 7px 0 #eca84a; }
+.supply-card h1 { font-size: clamp(2.4rem,5vw,4.5rem); }
+.supply-card .btn { margin-top: 1rem; }
+@media(max-width: 760px) {
+  .workbench, .origin .wrap, .modes, .closing, .diary-head, .diary-layout { grid-template-columns: 1fr; }
+  .workbench { padding-top: 2.8rem; }
+  .work-art { transform: none; box-shadow: 5px 6px 0 #c2a9f5; }
+  .mode { margin-right: .35rem; }
+  .workshop [data-version-nav] { display: flex; flex-wrap: wrap; }
+  .supply-scene img { aspect-ratio: 3 / 2; }
+  .supply-card { position: relative; inset: auto; max-width: none; margin: -.9rem .6rem 0; }
+}
+
+.party-art figcaption { padding: .35rem .7rem; font-size: .9rem; }
+.workshop .release-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .65rem; margin-top: 1.15rem; }
+.workshop .release-gallery figure { text-align: center; margin: 0; padding: .5rem; background: #ede2ff; border-radius: .6rem; }
+.workshop .release-gallery img { border: 0; width: min(100%, 8rem); margin-inline: auto; }
+.workshop .release-gallery figcaption { font-weight: 750; color: var(--ink); }

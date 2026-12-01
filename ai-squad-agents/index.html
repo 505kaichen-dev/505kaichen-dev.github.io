@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 幹員分析｜AI Squad</title>
+<meta name="description" content="Claude Code、Codex CLI、Antigravity CLI 的官方公開資料、AI Squad 實測支援度與中立的組隊建議。">
+<meta property="og:title" content="AI 幹員分析｜AI Squad">
+<meta property="og:description" content="三家 AI CLI 的官方資料、實測支援度與組隊建議。">
+<meta property="og:image" content="./image/cover.png">
+<style>
+  :root {
+    --bg: #121417; --panel: #1b1e22; --panel2: #22262b; --line: #2f343a;
+    --text: #e8e8e6; --muted: #8c949d; --accent: #e0a526; --ok: #4caf7a; --warn: #e0a526; --bad: #d9534f;
+    --radius: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.7 "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+
+  header.hero { padding: 56px 0 28px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(224,165,38,.08), transparent 70%); }
+  .eyebrow { color: var(--accent); letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 6px 0 8px; line-height: 1.2; }
+  .lead { color: var(--muted); max-width: 760px; margin: 0; }
+  .meta { margin-top: 14px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .disclaimer { margin-top: 14px; font-size: 12px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: rgba(18,20,23,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 18px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; font-size: 14px; white-space: nowrap; }
+  nav.toc a { color: var(--muted); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+
+  section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 22px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 6px; height: 22px; background: var(--accent); border-radius: 2px; }
+
+  .notice { border: 1px solid rgba(224,165,38,.45); background: rgba(224,165,38,.08); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
+  .notice b { color: var(--warn); }
+  .notice p { margin: 4px 0 0; font-size: 14px; }
+
+  .agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .agent { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .portrait { aspect-ratio: 4 / 5; background: radial-gradient(circle at 50% 35%, var(--c2), var(--c) 70%); position: relative; display: grid; place-items: center; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait .ph { color: rgba(0,0,0,.45); font-weight: 700; letter-spacing: .1em; font-size: 13px; text-align: center; }
+  .portrait .tag { position: absolute; left: 10px; bottom: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+  .agent-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .agent h3 { margin: 0; font-size: 20px; }
+  .vendor { color: var(--muted); font-size: 13px; }
+  .summary { margin: 0; font-size: 14px; }
+  .kv { font-size: 13px; color: var(--muted); }
+  .kv b { color: var(--text); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  td.model { white-space: nowrap; font-family: "Cascadia Mono", Consolas, monospace; font-size: 12.5px; color: var(--c, var(--text)); }
+  .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+  ul.tips { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .src { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); margin-right: 4px; white-space: nowrap; }
+  .src.official { color: #4aa3df; border-color: #4aa3df; }
+  .src.test { color: #3bb273; border-color: #3bb273; }
+  .src.rule { color: var(--accent); border-color: var(--accent); }
+  .src.tip { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .srcs { font-size: 12px; color: var(--muted); }
+
+  .matrix-wrap { overflow-x: auto; }
+  table.matrix th, table.matrix td { text-align: center; }
+  table.matrix th:first-child, table.matrix td:first-child { text-align: left; }
+  .yes { color: var(--ok); font-weight: 700; }
+  .no { color: var(--bad); font-weight: 700; }
+  .partial { color: var(--warn); font-weight: 700; }
+  .cell-note { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; max-width: 260px; margin: 2px auto 0; }
+
+  .advice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .advice .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .advice .card p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .legend { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
+  footer ul { padding-left: 18px; }
+
+  @media (max-width: 900px) {
+    .agents { grid-template-columns: 1fr; }
+    .portrait { aspect-ratio: 16 / 10; }
+    .advice { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 14px; }
+    header.hero { padding-top: 36px; }
+  }
+</style>
+</head>
+<body>
+<!-- [COVER] 1200x630 三位原創 AI 擬人角色並肩站在暗色戰術指揮室的大型螢幕前，像一支準備出任務的小隊：左邊是暖橘色調的沉思撰稿人（及肩橘棕色頭髮、米色針織外套、手拿小筆記本），中間是黑白科技風的精準工程師（銀白短髮、黑白機能外套、頸上掛耳機、薄荷綠點綴），右邊是天藍色的漂浮探險家（淺藍長髮髮尾往上飄、淺藍連帽外套、身旁漂浮幾顆半透明小方塊）；日系二次元動畫風、乾淨賽璐璐上色、帥氣自信的站姿；背景深灰（#121417）、面板灰（#1B1E22）、琥珀色強調光（#E0A526），三人各自帶代表色光暈（#D97757、#10A37F、#4A8CF7）；三位都是 20 多歲成年女性、服裝正式得體、非性感；畫面不放任何文字、logo 或品牌標誌 -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI Squad · Operator Intel</div>
+    <h1>AI 幹員分析</h1>
+    <p class="lead">Claude Code、Codex CLI、Antigravity CLI 三家 AI CLI 的官方公開資料、AI Squad 實測的支援度，以及中立的組隊建議。官方資料都附來源與查詢日期；「誰比較強」這類沒有實測根據的評價不寫。</p>
+    <div class="meta">
+      <span>資料查詢：<b id="checked" class="mono"></b></span>
+      <span>實測版本：<span id="versions"></span></span>
+    </div>
+    <p class="disclaimer">本頁為 AI Squad（非官方工具）整理，與 Anthropic、OpenAI、Google 沒有合作或代言關係。角色圖為原創擬人設計，只借各家代表色，不代表官方形象。方案、模型與價格以各家官方頁面為準。</p>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#notices">最新異動</a>
+  <a href="#agents">幹員</a>
+  <a href="#matrix">支援度對照</a>
+  <a href="#advice">組隊建議</a>
+  <a href="#sources">資料來源</a>
+</div></nav>
+
+<main>
+  <section id="notices"><div class="wrap">
+    <h2>最新異動</h2>
+    <div id="notice-list"></div>
+  </div></section>
+
+  <section id="agents"><div class="wrap">
+    <h2>幹員</h2>
+    <p class="legend">標籤：<span class="src official">官方</span>官方文件　<span class="src test">實測</span>AI Squad 實測　<span class="src rule">規則</span>AI Squad 依實測訂的做法　<span class="src tip">建議</span>中立建議</p>
+    <div class="agents" id="agent-list"></div>
+    <!-- [IMAGE] 640x800 原創 AI 擬人角色「沉思的撰稿人」半身立繪：20 多歲成年女性，暖橘棕色及肩頭髮、溫和沉靜的眼神，米色針織開襟外套搭素色上衣，手持小筆記本與鉛筆，微微低頭思考；日系二次元動畫風、乾淨賽璐璐上色、帥氣但溫柔；背景為暖陶土橘（#D97757）到奶油色（#F5EFE6）的柔和漸層；服裝得體非性感；不放任何文字、logo 或品牌標誌；檔名 image/claude.png -->
+    <!-- [IMAGE] 640x800 原創 AI 擬人角色「精準的工程師」半身立繪：20 多歲成年女性，銀白色短髮、銳利專注的眼神，黑白配色的機能風外套，脖子上掛著簡約頭戴式耳機，一手輕推眼前的半透明程式碼視窗；日系二次元動畫風、乾淨賽璐璐上色、冷靜帥氣；背景為白（#F4F4F4）與炭黑（#1E1E1E）的對比色塊，點綴少量薄荷綠光（#10A37F）；服裝得體非性感；不放任何文字、logo 或品牌標誌；檔名 image/codex.png -->
+    <!-- [IMAGE] 640x800 原創 AI 擬人角色「漂浮的探險家」半身立繪：20 多歲成年女性，淺藍色長髮、髮尾像失重般往上飄，明亮好奇的眼睛，淺藍連帽外套，身旁漂浮幾顆半透明小方塊，姿勢輕快像正要出發探索；日系二次元動畫風、乾淨賽璐璐上色、活潑帥氣；背景為天空藍（#4A8CF7）到淡薰衣草色（#C9D6FF）的漸層；服裝得體非性感；不放任何文字、logo 或品牌標誌；檔名 image/agy.png -->
+  </div></section>
+
+  <section id="matrix"><div class="wrap">
+    <h2>AI Squad 支援度對照</h2>
+    <p class="legend">AI Squad 在 Windows 上實測的結果（<span id="versions2"></span>）。<span class="yes">✓</span> 可以　<span class="partial">△</span> 有條件　<span class="no">✕</span> 不行</p>
+    <div class="matrix-wrap"><table class="matrix" id="matrix-table"></table></div>
+  </div></section>
+
+  <section id="advice"><div class="wrap">
+    <h2>組隊建議</h2>
+    <p class="legend">每一條都附理由，可以追溯到官方資料或實測。最後還是以你的偏好為主。</p>
+    <div class="advice" id="advice-list"></div>
+  </div></section>
+</main>
+
+<footer id="sources"><div class="wrap">
+  <h2>資料來源</h2>
+  <ul id="source-list"></ul>
+  <p>AI Squad 實測紀錄：專案 <span class="mono">docs/research/cli-probe.md</span>。官方資料會變動，請以各家頁面為準。</p>
+</div></footer>
+
+<script src="./scripts/agents.js"></script>
+<script>
+(function () {
+  const D = window.AGENTS_DATA;
+  const TAG = { official: "官方", test: "實測", rule: "規則", tip: "建議" };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tag = (t) => `<span class="src ${t}">${TAG[t] || t}</span>`;
+  const link = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
+  const mark = { yes: '<span class="yes">✓</span>', partial: '<span class="partial">△</span>', no: '<span class="no">✕</span>' };
+
+  document.getElementById("checked").textContent = D.checked;
+  document.getElementById("versions").textContent = D.versions;
+  document.getElementById("versions2").textContent = D.versions;
+
+  document.getElementById("notice-list").innerHTML = D.notices.map((n) =>
+    `<div class="notice"><b>${esc(n.title)}</b><p>${esc(n.text)}</p><p class="srcs">${tag(n.src.tag)}${link(n.src)}</p></div>`).join("");
+
+  document.getElementById("agent-list").innerHTML = D.agents.map((a) => `
+    <article class="agent" style="--c:${a.color};--c2:${a.color2}">
+      <div class="portrait">
+        <img src="${esc(a.image)}" alt="${esc(a.codename)}（原創擬人角色）" onerror="this.remove()">
+        <div class="ph">角色圖準備中</div>
+        <span class="tag">${esc(a.codename)}</span>
+      </div>
+      <div class="agent-body">
+        <div><h3>${esc(a.name)}</h3><div class="vendor">${esc(a.vendor)}</div></div>
+        <p class="summary">${esc(a.summary)}</p>
+        <div class="kv"><b>帳號：</b>${esc(a.account)}</div>
+        <div>
+          <table><thead><tr><th>模型</th><th>官方定位</th></tr></thead><tbody>
+            ${a.models.rows.map((r) => `<tr><td class="model">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}
+          </tbody></table>
+          <p class="note">${esc(a.models.note)}</p>
+          <p class="srcs">${a.models.src.map((s) => tag(s.tag) + link(s)).join("　")}</p>
+        </div>
+        <ul class="tips">${a.tips.map((t) => `<li>${tag(t.tag)}${esc(t.text)}</li>`).join("")}</ul>
+        <div class="links">${a.links.map(link).join("")}</div>
+      </div>
+    </article>`).join("");
+
+  const head = `<thead><tr><th>項目</th>${D.agents.map((a) => `<th style="color:${a.color}">${esc(a.name)}</th>`).join("")}</tr></thead>`;
+  const body = D.supportRows.map(([k, label]) => `<tr><td>${esc(label)}</td>${D.agents.map((a) => {
+    const v = a.support[k];
+    const note = k === "writer" ? `<span class="cell-note">${esc(a.support.writerNote)}</span>` : "";
+    return `<td>${mark[v] || esc(v)}${note}</td>`;
+  }).join("")}</tr>`).join("");
+  document.getElementById("matrix-table").innerHTML = head + `<tbody>${body}</tbody>`;
+
+  document.getElementById("advice-list").innerHTML = D.advice.map((x) =>
+    `<div class="card">${tag(x.tag)}<b>${esc(x.text)}</b><p>${esc(x.why)}</p></div>`).join("");
+
+  document.getElementById("source-list").innerHTML = D.sources.map((s) => `<li>${link(s)}（查詢 ${esc(D.checked)}）</li>`).join("");
+})();
+</script>
+<!--
+=== 產圖移交摘要 ===
+本次頁面圖片需求如下，供產圖工具掃描使用：
+
+[COVER] 1200x630 三位原創 AI 擬人角色並肩站在暗色戰術指揮室的大型螢幕前，像一支準備出任務的小隊（左：暖橘色沉思撰稿人；中：黑白科技風精準工程師；右：天藍色漂浮探險家）；日系二次元動畫風、乾淨賽璐璐上色、帥氣自信；背景 #121417／#1B1E22、琥珀強調光 #E0A526，代表色光暈 #D97757、#10A37F、#4A8CF7；三位皆為 20 多歲成年女性、服裝得體非性感；不放文字、logo、品牌標誌；檔名 image/cover.png
+[IMAGE] 640x800 「沉思的撰稿人」半身立繪：暖橘棕色及肩髮、米色針織外套、手持筆記本；背景 #D97757 到 #F5EFE6 漸層；檔名 image/claude.png
+[IMAGE] 640x800 「精準的工程師」半身立繪：銀白短髮、黑白機能外套、頸掛耳機、半透明程式碼視窗；背景 #F4F4F4／#1E1E1E，點綴 #10A37F；檔名 image/codex.png
+[IMAGE] 640x800 「漂浮的探險家」半身立繪：淺藍長髮髮尾上飄、淺藍連帽外套、身旁漂浮半透明小方塊；背景 #4A8CF7 到 #C9D6FF 漸層；檔名 image/agy.png
+
+==================
+-->
+</body>
+</html>
