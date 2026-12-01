@@ -129,3 +129,8 @@ AI Squad 是 Kai 獨立開發的 Windows Portable 軟體，把使用者電腦上
 
 - Kai AI Workshop 首頁 Build 新增第 020 張作品卡，使用本站 1200×630 封面。對外入口為 https://505kaichen-dev.github.io/ai-squad/ 。
 - 產品網站包含官網手冊、Release Notes 及下載狀態。Portable 成品仍待開放。
+### 2026-12-01｜加入 AI CLI 安裝指南
+
+- 官網手冊新增 guide/cli-setup/，列出 Windows 下 Claude Code、Codex CLI 與 Antigravity CLI 的安裝、登入及環境檢查；三家步驟各附原廠連結。從「開始之前」「快速上手」及官網補充目錄可進入。
+- 指令對照 App 的 README 與 EnvCheck.tsx。Antigravity 同時保留原廠 PowerShell 指令與 App 顯示的 WinGet 途徑。網站文件擴充，App 環境檢查邏輯照舊。
+- 安裝指南加上可切換三家的網頁演練，示範 PowerShell、登入及 AI Squad 環境檢查狀態。使用示意輸出，無 CLI 呼叫。

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安裝與登入 AI CLI｜AI Squad 使用手冊</title>
+<meta name="description" content="Windows 上安裝、登入與檢查 Claude Code、Codex CLI 和 Antigravity CLI。">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../workshop.css?v=3">
+<link rel="stylesheet" href="../../guide/manual.css?v=4">
+<script defer src="../manual.js"></script>
+<script defer src="practice.js"></script>
+</head>
+<body class="workshop manual-app">
+<!-- [COVER] 1200x630 guide/image/cover.png，黑髮後梳、戴黑框眼鏡的成年男性五月五在桌前攤開任務筆記，指向第一步。成熟日系漫畫，石墨 #20262D、深藍 #26394D、紙白 #F3F1EA、琥珀 #ECA84A。 -->
+<a class="skip" href="#main">跳到主內容</a>
+<header class="bar"><div class="wrap top"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">AS</span> AI SQUAD</a><nav aria-label="主要導覽"><a href="../../index.html">產品介紹</a><a aria-current="page" href="../../guide/index.html">使用手冊</a><a href="../../releases/index.html">Release Notes</a><a href="../../download/index.html">下載</a></nav></div></header>
+<main id="main" tabindex="-1">
+<div class="manual-window">
+  <aside class="manual-toc">
+    <a class="manual-brand" href="../index.html">AI Squad 使用手冊</a><button class="toc-toggle" type="button" aria-controls="manual-toc-links" aria-expanded="true" hidden>章節目錄</button>
+    <nav id="manual-toc-links" aria-label="手冊章節"><a href="../overview/index.html"><span class="manual-num" aria-hidden="true">1</span><span>這個 App 能做什麼</span></a>
+<a href="../quickstart/index.html"><span class="manual-num" aria-hidden="true">2</span><span>快速上手</span></a>
+<a href="../start/index.html"><span class="manual-num" aria-hidden="true">3</span><span>開始之前</span></a>
+<a href="../first-use/index.html"><span class="manual-num" aria-hidden="true">4</span><span>第一次使用</span></a>
+<a href="../compare/index.html"><span class="manual-num" aria-hidden="true">5</span><span>對話</span></a>
+<a href="../missions/index.html"><span class="manual-num" aria-hidden="true">6</span><span>任務</span></a>
+<a href="../squad/index.html"><span class="manual-num" aria-hidden="true">7</span><span>團隊</span></a>
+<a href="../party/index.html"><span class="manual-num" aria-hidden="true">8</span><span>派對（娛樂）</span></a>
+<a href="../permissions/index.html"><span class="manual-num" aria-hidden="true">9</span><span>權限等級</span></a>
+<a href="../resources/index.html"><span class="manual-num" aria-hidden="true">10</span><span>額度與花費</span></a>
+<a href="../themes/index.html"><span class="manual-num" aria-hidden="true">11</span><span>主題</span></a>
+<a href="../privacy/index.html"><span class="manual-num" aria-hidden="true">12</span><span>資料與隱私</span></a>
+<a href="../faq/index.html"><span class="manual-num" aria-hidden="true">13</span><span>常見問題</span></a>
+<span class="toc-group">官網補充</span><a href="../cli-setup/index.html" aria-current="page"><span>安裝與登入 AI CLI</span></a>
+<a href="../first-mission/index.html"><span>第一次任務：NAS 演習</span></a>
+<a href="../files/index.html"><span>附件與本機知識庫</span></a>
+<a href="../upgrade/index.html"><span>更新與搬移</span></a></nav>
+  </aside>
+  <article class="manual-page" aria-labelledby="chapter-title">
+<p class="manual-source">官網補充</p>
+<h1 id="chapter-title">安裝與登入 AI CLI</h1>
+<div class="manual-prose cli-setup">
+<p class="callout">先選你已經有帳號、想用的那一家即可。AI Squad 會呼叫 Windows 上已安裝並登入的 CLI，各家的使用權限和額度依自己的帳號或方案而定。</p>
+<nav class="chapter-nav" aria-label="跳到安裝步驟">
+  <a class="btn" href="#claude-code">Claude Code</a><a class="btn" href="#codex-cli">Codex CLI</a><a class="btn" href="#antigravity-cli">Antigravity CLI</a><a class="btn" href="#env-check">回 App 檢查</a>
+</nav>
+<section class="cli-demo" id="practice" hidden>
+  <h2>先在網頁上演練一次</h2>
+  <p>選一家 CLI，依序模擬安裝、登入和重新檢查。這段演練不會執行指令，也不需要登入帳號。</p>
+  <div class="cli-demo-picker"><label for="practice-cli">選擇 CLI</label>
+    <select id="practice-cli"><option value="claude">Claude Code</option><option value="codex">Codex CLI</option><option value="agy">Antigravity CLI</option></select>
+  </div>
+  <div class="cli-demo-grid">
+    <div class="cli-demo-terminal"><h3>Windows PowerShell · 模擬</h3><pre><code id="practice-terminal"></code></pre></div>
+    <div class="cli-demo-env"><h3>AI Squad 環境檢查 · 模擬</h3><div class="cli-demo-card-head"><strong id="practice-name"></strong><span id="practice-status" class="cli-demo-status"></span></div>
+      <dl><dt>版本</dt><dd id="practice-version"></dd><dt>位置</dt><dd id="practice-location"></dd></dl>
+    </div>
+  </div>
+  <p id="practice-note" role="status"></p>
+  <button class="btn primary" type="button" id="practice-next"></button>
+</section>
+<section id="claude-code">
+  <h2>Claude Code</h2>
+  <ol>
+    <li>開啟 Windows PowerShell，執行官方安裝指令。
+      <pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+    </li>
+    <li>重新開啟 PowerShell，確認版本並啟動 Claude Code。首次啟動依畫面在瀏覽器登入。已進入 Claude Code 時，也可以輸入 <code>/login</code>。
+      <pre><code>claude --version
+claude</code></pre>
+    </li>
+    <li>回到 PowerShell，用 <code>claude auth status</code> 確認登入，再回 AI Squad 重新檢查。</li>
+  </ol>
+  <details><summary>PowerShell 找不到 claude？</summary>
+    <p>官方安裝程式使用 <code>%USERPROFILE%\.local\bin</code>。可以先用完整路徑啟動，或把該資料夾加到 Windows 的使用者 <code>Path</code> 後重開 PowerShell。</p>
+    <pre><code>&amp; "$env:USERPROFILE\.local\bin\claude.exe"</code></pre>
+  </details>
+  <p><a href="https://code.claude.com/docs/en/overview">官方安裝說明</a> · <a href="https://code.claude.com/docs/en/authentication">帳號與登入</a></p>
+</section>
+<section id="codex-cli">
+  <h2>Codex CLI</h2>
+  <ol>
+    <li>在 Windows PowerShell 執行 OpenAI 提供的 CLI 安裝指令。
+      <pre><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code></pre>
+    </li>
+    <li>重新開啟 PowerShell，確認版本並登入。執行 <code>codex login</code> 後，依瀏覽器畫面登入 ChatGPT 帳號。
+      <pre><code>codex --version
+codex login</code></pre>
+    </li>
+    <li>用 <code>codex login status</code> 確認登入，再回 AI Squad 重新檢查。</li>
+  </ol>
+  <p><a href="https://github.com/openai/codex#installing-and-running-codex-cli">官方 Windows 安裝指令</a> · <a href="https://learn.chatgpt.com/docs/auth">官方登入說明</a></p>
+</section>
+<section id="antigravity-cli">
+  <h2>Google Antigravity CLI</h2>
+  <ol>
+    <li>在 Windows PowerShell 執行 Google 提供的 CLI 安裝指令。
+      <pre><code>irm https://antigravity.google/cli/install.ps1 | iex</code></pre>
+      <p>也可使用 AI Squad 環境檢查頁列出的 WinGet 指令 <code>winget install Google.AntigravityCLI</code>。兩種方式選一種。</p>
+    </li>
+    <li>重新開啟 PowerShell，確認版本並啟動 <code>agy</code>。依終端機提示完成初始設定，再在瀏覽器登入要使用的 Google 帳號。
+      <pre><code>agy --version
+agy</code></pre>
+    </li>
+    <li>登入完成後，回 AI Squad 的「環境檢查」確認 Antigravity CLI 是否可用。</li>
+  </ol>
+  <p><a href="https://antigravity.google/docs/cli/tutorial">官方 CLI 安裝與首次啟動</a></p>
+</section>
+<section id="env-check">
+  <h2>回 AI Squad 確認可以用了</h2>
+  <ol>
+    <li>到「環境檢查」，按「重新檢查」。若剛安裝或調整過 <code>Path</code>，先關閉並重新開啟 AI Squad。</li>
+    <li>顯示「可用」後，就能到對話或團隊頁選用該 CLI。若那家沒出現，到「設定 → AI CLI」確認是否啟用。</li>
+    <li>若顯示「未安裝」，先在新的 PowerShell 確認能印出版號。若顯示「未登入」，用同一個 Windows 使用者在對應 CLI 完成登入，再回來重新檢查。</li>
+  </ol>
+  <p>Claude Code、Codex 與 Antigravity 的桌面版或瀏覽器帳號登入狀態，請以上面的 CLI 版本指令及 AI Squad 環境檢查結果確認。</p>
+</section>
+</div>
+<nav class="chapter-nav" aria-label="相關章節"><a class="btn" href="../start/index.html">回到開始之前</a><a class="btn" href="../first-use/index.html">接著看第一次使用</a></nav>
+</article>
+</div>
+</main>
+<footer class="footer"><div class="wrap"><a href="../../index.html"><strong>AI Squad</strong></a><span>Kai 的獨立開發作品 · Windows Portable</span><p>AI Squad 與各 AI CLI 供應商無隸屬關係。</p></div></footer>
+<!--
+=== 產圖移交摘要 ===
+[COVER] 1200x630 guide/image/cover.png，黑髮後梳、戴黑框眼鏡的成年男性五月五在桌前攤開任務筆記，指向第一步。成熟日系漫畫，石墨 #20262D、深藍 #26394D、紙白 #F3F1EA、琥珀 #ECA84A。
+==================
+-->
+</body>
+</html>
