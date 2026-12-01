@@ -4,6 +4,8 @@
 
 - 在網站根目錄的 `.gitignore` 排除 `/505kaichen-dev.github.io/` 與 `/Live2D/`，兩個專案各自維護 Git 紀錄。
 
+- 新增首頁 Build 作品 AI Squad（020），可進入產品介紹、官網手冊、Release Notes 與下載狀態頁。
+
 ## 2026-11-24
 
 - 首頁導覽列的「聯絡 Kai」連到 MYK Tech 聯絡頁，手機版也顯示此入口。「關於」區塊末尾新增 MYK Tech 官網連結。

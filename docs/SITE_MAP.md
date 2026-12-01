@@ -45,6 +45,10 @@ index.html（Kai AI Workshop 首頁）
 ├─ 3mf-explorer/index.html（Portable EXE 使用外部雲端分享）
 ├─ fortigate-ipv6-hinet/index.html
 ├─ downloader/index.html（個人使用 Windows Portable 軟體介紹與開發故事）
+├─ ai-squad/index.html（AI Squad 產品網站）
+│  ├─ guide/index.html（使用手冊）
+│  ├─ releases/index.html（Release Notes）
+│  └─ download/index.html（下載狀態）
 ├─ Tone-lab/index.html（Guitar Tone Lab 用綜合效果器玩音色）
 ├─ wheel-fitment/index.html（Fitment Lab 輪胎輪圈改裝計算器）
 └─ gallery/index.html
