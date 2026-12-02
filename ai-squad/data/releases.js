@@ -1,5 +1,9 @@
 // 每版新增一筆。下載公開前，狀態為 development，download 為 null。
 globalThis.AI_SQUAD_RELEASES = [
+  {"version":"0.20.1","date":"2026-12-01","status":"development","title":"派對工具列終於不用擠在標題旁","changes":["場次標題與暫停、繼續、結束留在上方。上帝視角、快速截圖和匯出集中到下方工具列。","截圖完成的提示顯示在工具列，聊天區不會跟著移動。"],"guide":"party","download":null},
+  {"version":"0.20.0","date":"2026-12-01","status":"development","title":"這段群聊太好笑，先存一份","changes":["快速截圖擷取當下看得到的聊天區，複製到剪貼簿並存一份 PNG。","整場對話可複製成純文字或另存 Markdown，匯出檔案集中在 data/exports。"],"guide":"party","download":null},
+  {"version":"0.19.0","date":"2026-12-01","status":"development","title":"開工之前，先替自己取個名字","changes":["第一次使用可輸入名字、抽一個隨機名字或略過。名字會顯示在首頁和右上角。","從「設定 → 外觀」可改名或清除。舊使用者可直接到設定修改。"],"guide":"first-use","download":null},
+  {"version":"0.18.0","date":"2026-12-01","status":"development","title":"英文介面從選單走進各頁","changes":["英文介面延伸到首頁、任務、對話、派對、團隊、資源與環境檢查，主題名稱也隨語言切換。","手冊正文、派對範本、人設、範例紀錄與少數後端訊息仍保留原文。"],"guide":"themes","download":null},
   {"date":"2026-12-01","status":"development","download":null,"version":"0.17.0","title":"選單開始說英文了","changes":["加入內建繁體中文與英文語言包。選單、分頁、設定和職位用語可切換英文，其餘畫面仍陸續翻譯。","可匯出範本，把自訂語言包放進 data/lang。翻譯漏掉的項目會顯示繁體中文。"]},
   {"date":"2026-12-01","status":"development","download":null,"version":"0.16.1","title":"標準主題的小隊有自己的造型了","changes":["標準深色和淺色共用新的主視覺與四張職位插畫。","首頁、對話、任務與派對有了共用的空狀態插畫。"],"art":[{"src":"image/standard/leader.png","label":"統籌"},{"src":"image/standard/assault.png","label":"執行"},{"src":"image/standard/support.png","label":"審查"},{"src":"image/standard/recon.png","label":"查資料"}]},
   {"date":"2026-12-01","status":"development","download":null,"version":"0.16.0","title":"「統籌」還是「小隊長」？你決定","changes":["外觀和介面用語拆開。可以保留標準深色外觀，單獨換成戰術用語。","從「檢視」選單或設定切換，用語也會套用到待決定小視窗和 App 手冊。"]},

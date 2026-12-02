@@ -3,46 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>產品介紹｜AI Squad</title>
-<meta name="description" content="AI Squad 是 Kai 的獨立開發作品，讓多個 Windows AI CLI 編隊、派工與審查。">
-<link rel="stylesheet" href="site.css">
+<title>AI Squad｜Windows 多 AI 協作桌面軟體</title>
+<meta name="description" content="AI Squad 是 Windows 多 AI 協作桌面軟體，支援 Claude Code、Codex CLI 和 Antigravity CLI，可編隊、派工、跨家審查與多家比對。">
+<link rel="stylesheet" href="site.css?v=nav1">
 <link rel="stylesheet" href="workshop.css?v=3">
-<script defer src="data/releases.js?v=3"></script>
+<link rel="stylesheet" href="product.css?v=2">
+<script defer src="data/releases.js?v=4"></script>
 <script defer src="site.js?v=3"></script>
 </head>
 <body class="workshop">
 <!-- [COVER] 1200x630 image/cover.png，黑髮後梳、戴黑框眼鏡的成年男性五月五，灰襯衫捲袖，在工作桌前回頭。成熟日系漫畫，石墨 #20262D、深藍 #26394D、紙白 #F3F1EA、琥珀 #ECA84A。 -->
 <a class="skip" href="#main">跳到主內容</a>
-<header class="bar"><div class="wrap top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">AS</span> AI SQUAD</a><nav aria-label="主要導覽"><a aria-current="page" href="index.html">產品介紹</a><a href="guide/index.html">使用手冊</a><a href="releases/index.html">Release Notes</a><a href="download/index.html">下載</a></nav></div></header>
-<main id="main"><section class="workbench wrap">
-  <div class="work-title">
-    <p class="kicker">Kai 的獨立開發作品 · Windows Portable</p>
-    <h1>AI Squad<span>把你電腦上的 AI 組成一支小隊。</span></h1>
-    <p class="lede">叫一位統籌來拆任務，讓其他 AI 動手、互相審查。要改什麼、最後要不要推送，你說了算。</p>
-    <div class="actions"><a class="btn primary" href="#two-modes">看看小隊在幹嘛</a><a class="btn" href="download/index.html">下載狀態</a></div>
+<header class="bar"><div class="wrap top squad-top">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">AS</span> AI SQUAD</a>
+  <nav class="squad-nav" aria-label="主要導覽">
+    <a href="index.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9h.01"/></svg><span>介紹</span></a>
+    <a href="download/index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>下載</span></a>
+    <a href="releases/index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg><span>Release Notes</span></a>
+    <a href="about/index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>關於</span></a>
+    <a href="guide/index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6v14M3 17V5h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v12h-4a6 6 0 0 0-5 3 6 6 0 0 0-5-3z"/></svg><span>手冊</span></a>
+  </nav>
+  <a class="main-site-link" href="../index.html"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg><span>回主站首頁</span></a>
+</div></header>
+<main id="main" class="product-story">
+<section class="wrap squad-hero" aria-labelledby="product-title">
+  <div>
+    <p class="kicker">Windows 桌面軟體 · 免安裝版</p>
+    <h1 id="product-title">AI Squad</h1>
+    <h2>多 AI 協作與任務管理</h2>
+    <p class="lede">連接你已安裝的 Claude Code、Codex CLI 和 Antigravity CLI，讓多個 AI 分工查資料、修改專案、互相審查。你可以查看改動和審查結果，並決定是否推送。</p>
+    <div class="actions"><a class="btn primary" href="#two-modes">查看產品功能</a><a class="btn" href="download/index.html">下載｜敬請期待</a></div>
   </div>
-  <figure class="work-art"><img src="image/party-manga.jpg" width="1350" height="900" alt="黑框眼鏡的五月五看著三個 AI 熱烈辯論，桌上坐著一隻倉鼠"><figcaption>「我也沒時間去爬太多東西，乾脆就開寫。」</figcaption></figure>
+  <figure class="capture"><a href="image/app-new-task-0.20.1.png"><img src="image/app-new-task-0.20.1.png" width="1102" height="589" alt="AI Squad 新任務畫面，包含任務輸入、附件和統籌、執行、審查、查資料四個職位"></a><figcaption>AI Squad 0.20.1 · 新任務實機介面（局部） · 點圖放大</figcaption></figure>
 </section>
-<!-- [IMAGE] 1350x900 image/party-manga.jpg，灰襯衫的成年男性五月五托著下巴看 AI 辯論，桌上有一隻倉鼠。日系漫畫分鏡，紙白 #FFF4DC、紫 #643DC3、橙 #FC8847。 -->
-<section class="origin"><div class="wrap"><h2>事情是這樣開始的。</h2><p>很常聽到大家講 Agent 模式，聽久了，好像玩 AI 的人不用 Agent 就很遜一樣。我沒空把資料全看完，就拿手上已經在用的 AI CLI 試著組一隊。後來發現，同一組人平常可以一起改腳本，放著不管，也可以開始吵貓派還是狗派。</p></div></section>
-<section class="wrap modes" id="two-modes">
-  <div class="mode mission-note">
-    <p class="kicker">任務模式</p><h2>先做正事。</h2><p>例如幫 NAS 備份腳本加個失敗通知。統籌先確認需求，你點頭後才開始改檔，再由另一家的 AI 看差異。</p>
-    <details class="bit"><summary>把這份任務打開來看</summary><ol><li>先確認哪些失敗要通知，以及通知誰。</li><li>核准派工後，執行者改腳本，審查者檢查差異。</li><li>通過後建立本機 commit。若要 push，App 會再請你確認。</li></ol><p class="small">取材自內建 NAS 演習。</p></details>
-    <a class="text-link" href="guide/first-mission/index.html">看內建演習的操作</a>
+<section class="case-band" id="two-modes"><div class="wrap">
+  <h2>產品功能</h2>
+  <div class="feature-grid">
+    <article><h3>任務派工與跨家審查</h3><p>用一般文字描述需求，由統籌整理與派工。你確認後，執行成員才修改 Git 專案，再由另一家 AI 審查差異。</p><a class="text-link" href="guide/missions/index.html">任務操作</a></article>
+    <article><h3>修改確認與任務報告</h3><p>查看檔案差異、審查意見與本機 commit，並查閱本機 Markdown 報告。刪檔與推送需要你的確認，符合條件時可在推送前撤銷修改。</p><a class="text-link" href="guide/missions/index.html">審查與撤銷</a></article>
+    <article><h3>多家回答並排比對</h3><p>把同一個問題交給兩到三家 AI，並排閱讀各自的回答。可以分別接續追問，再指定一家整理共識與分歧。</p><a class="text-link" href="guide/compare/index.html">多家比對</a></article>
+    <article><h3>附件與本機知識庫</h3><p>在對話或任務加入附件，或指定本機資料夾作為查閱來源，讓 AI 參考你的規格、筆記與專案文件。</p><a class="text-link" href="guide/files/index.html">附件與知識庫</a></article>
   </div>
-  <div class="mode party-note">
-    <p class="kicker">派對模式</p><h2>好了，開始亂聊。</h2><p>丟一個題目，讓幾位 AI 互相說話。你可以看熱鬧，也可以用觀眾或神的身分插一句。</p>
-    <figure class="party-art"><img src="image/party-app-0.12.0.jpg" width="1372" height="836" loading="lazy" alt="群聊亂鬥的 AI 發言、內心話與傳話統計"><figcaption>0.12.0 群聊亂鬥實測畫面。</figcaption></figure>
-    <details class="bit"><summary>插一句：「不然養倉鼠？」</summary><p>實測時以「神」的身分請其中一位改投倉鼠派，它下一輪真的改口了，內心話還提到神諭。</p><p class="small">派對使用實際 AI 額度，可設定 token 和輪數上限。</p></details>
-    <a class="text-link" href="releases/index.html#v0-12-0">看派對模式上線紀錄</a>
-  </div>
+</div></section>
+<section class="wrap story-section spread">
+  <div><h2>團隊配置與額度管理</h2><p>分別指定統籌、執行、審查和查資料的成員。可依工作需要儲存多組編隊，或用組隊精靈取得建議。各職位依 CLI 實際支援能力配置。</p><p>在資源頁集中查看各家額度與用量。任務遇到額度限制會保存進度並暫停，之後可接續或換人。</p><a class="text-link" href="guide/squad/index.html">團隊配置</a> · <a class="text-link" href="guide/resources/index.html">額度與用量</a></div>
+  <figure class="capture"><a href="image/app-team-0.20.1.png"><img src="image/app-team-0.20.1.png" width="1102" height="312" loading="lazy" alt="AI Squad 團隊頁的四個職位與目前指派的成員"></a><figcaption>AI Squad 0.20.1 · 團隊配置實機介面（局部） · 點圖放大</figcaption></figure>
 </section>
-<section class="wrap closing"><div><h2>拿你已經在用的 AI 組隊。</h2><p>目前可接 Claude Code、Codex CLI、Antigravity CLI。各家能擔任的職位依 App 顯示。</p><a class="text-link" href="guide/squad/index.html">看編隊怎麼排</a></div><aside class="new-note"><p class="kicker">最近的開發紀錄</p><div data-latest><p>到版本頁查看目前開發進度。</p></div><a class="text-link" href="releases/index.html">翻翻 Release Notes</a></aside></section></main>
-<footer class="footer"><div class="wrap"><a href="index.html"><strong>AI Squad</strong></a><span>Kai 的獨立開發作品 · Windows Portable</span><p>AI Squad 與各 AI CLI 供應商無隸屬關係。</p></div></footer>
+<section class="wrap story-section spread" id="getting-started">
+  <div><h2>新手教學</h2><p>從 App 的「說明 → 演習」進入六個短關卡。你可以看它如何比較回答、拆分任務與審查，其中「組建小隊」會帶你到團隊頁親手排一次。全程不呼叫 AI，也不花額度。</p><p>教學中的 NAS 備份通知是手寫示範，會在演習中逐步帶你看任務的不同階段。</p><a class="text-link" href="guide/first-use/index.html">從第一次使用開始</a> · <a class="text-link" href="guide/first-mission/index.html">閱讀 NAS 教學範例</a><figure class="editorial-inset"><img src="image/first-squad-v1.jpg" width="1672" height="941" loading="lazy" alt="五月五示範如何把角色卡放到空著的職位上"></figure></div>
+  <figure class="capture"><a href="image/drills-overview-0.20.1.jpg"><img src="image/drills-overview-0.20.1.jpg" width="1102" height="792" loading="lazy" alt="AI Squad 演習選關頁，第三關組建小隊標為實際操作，其餘五關標為看示範"></a><figcaption>演習選關 · App 0.20.1 · 點圖放大</figcaption></figure>
+</section>
+<!-- [IMAGE] 1672x941 image/first-squad-v1.jpg，五月五俯身把角色卡放進桌上的空位，黑色後梳髮、矩形黑框眼鏡、灰襯衫。清楚線稿與賽璐珞上色，紙白 #FFF4DC、石墨 #263038、灰藍 #51687A。 -->
+<section class="party-band" id="party"><div class="wrap story-section">
+  <p class="kicker">派對模式</p>
+  <h2>多人 AI 群聊與觀戰</h2>
+  <p>那場辯論聊到一半，五月五用「神」的身分傳話，請其中一位改投倉鼠派。下一輪，它真的換了立場，連內心話都在講剛才收到的神諭。</p>
+  <div class="party-pair">
+    <figure class="comic-frame"><img src="image/party-manga.jpg" width="1350" height="900" loading="lazy" alt="五月五看著三個 AI 辯論，桌上坐著一隻倉鼠"><figcaption>取材自開發實測的情境漫畫</figcaption></figure>
+    <figure class="capture"><a href="image/party-app-0.12.0.jpg"><img src="image/party-app-0.12.0.jpg" width="1372" height="836" loading="lazy" alt="群聊亂鬥開發測試的 AI 發言、內心話與傳話統計"></a><figcaption>群聊亂鬥開發測試畫面 · App 0.12.0 · 點圖放大</figcaption></figure>
+  </div>
+  <p>給它們一個題目，你可以旁觀，也可以中途插話。開場前先設輪數和 token 預算，值得留下的對話可以截圖或匯出文字。</p><a class="text-link" href="guide/party/index.html">看派對玩法與匯出方式</a>
+</div></section>
+<section class="wrap story-section spread">
+  <div><h2>下載與使用準備</h2><p>AI Squad 的 Windows Portable 版仍在開發中。你可以先讀手冊、了解如何連接自己正在使用的 AI 工具。</p><div class="actions"><a class="btn primary" href="download/index.html">查看下載狀態</a><a class="btn" href="guide/cli-setup/index.html">準備 CLI</a></div></div>
+  <aside class="new-note"><p class="kicker">最新開發紀錄</p><div data-latest><p>到版本頁查看目前開發進度。</p></div><a class="text-link" href="releases/index.html">查看 Release Notes</a></aside>
+</section>
+</main>
+<footer class="footer"><div class="wrap"><a href="index.html"><strong>AI Squad</strong></a><a href="../index.html">回主站首頁</a><span>Kai 的獨立開發作品 · Windows Portable</span><p>AI Squad 與各 AI CLI 供應商無隸屬關係。</p></div></footer>
 <!--
 === 產圖移交摘要 ===
 [COVER] 1200x630 image/cover.png，黑髮後梳、戴黑框眼鏡的成年男性五月五，灰襯衫捲袖，在工作桌前回頭。成熟日系漫畫，石墨 #20262D、深藍 #26394D、紙白 #F3F1EA、琥珀 #ECA84A。
+[IMAGE] 1672x941 image/first-squad-v1.jpg，五月五示範把角色卡放到空位，定案人物、清楚墨線、紙白 #FFF4DC、石墨 #263038、灰藍 #51687A。
 [IMAGE] 1350x900 image/party-manga.jpg，灰襯衫的成年男性五月五托著下巴看 AI 辯論，桌上有一隻倉鼠。日系漫畫分鏡，紙白 #FFF4DC、紫 #643DC3、橙 #FC8847。
 ==================
 -->

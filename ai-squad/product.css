@@ -1,0 +1,52 @@
+.product-story {
+  background: #faf5ea;
+  color: #263038;
+}
+.product-story section { scroll-margin-top: 1.5rem; }
+.product-story p + p { margin-top: .85rem; }
+.product-story .text-link { display: inline-block; margin-top: .9rem; }
+.product-story .btn.primary { background: #303447; }
+.product-story .kicker { color: #65468d; }
+.squad-hero, .spread, .party-pair {
+  display: grid;
+  gap: clamp(1.5rem, 4.5vw, 4rem);
+  align-items: center;
+}
+.squad-hero { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); padding-block: clamp(3rem, 7vw, 6.75rem); }
+.squad-hero h1 { font-size: clamp(3.6rem, 8vw, 7.4rem); margin-bottom: .12em; }
+.squad-hero h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.spread, .party-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.story-section, .case-band, .team-band { padding-block: clamp(2.65rem, 6vw, 5.5rem); }
+.case-band { background: #f3e6d0; border-block: 1px solid #dacaad; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.feature-grid article {
+  padding: clamp(1rem, 3vw, 1.7rem);
+  background: #fffcf5;
+  border: 1px solid #dacaad;
+  border-radius: .45rem;
+}
+.comic-frame, .capture {
+  padding: .45rem;
+  border: 1px solid #373448;
+  border-radius: .55rem;
+  background: #fffcf4;
+  box-shadow: 5px 5px 0 #38354624;
+  overflow: hidden;
+}
+.comic-frame img, .capture img { width: 100%; border-radius: .25rem; }
+.capture a { display: block; }
+.editorial-inset { margin-top: 1.2rem; }
+.editorial-inset img { border-radius: .45rem; }
+.comic-frame figcaption, .capture figcaption { padding: .55rem .45rem .25rem; color: #494456; font-size: .9rem; }
+.party-band { background: #eee2fa; border-block: 1px solid #c8b3dc; }
+.party-band .party-pair { gap: 1.3rem; margin-block: 1.5rem; align-items: start; }
+.party-band p { max-width: 45rem; }
+
+@media (max-width: 760px) {
+  .product-story .wrap { width: min(100% - 2rem, 76rem); }
+  .squad-hero, .spread, .party-pair, .feature-grid { grid-template-columns: 1fr; }
+}

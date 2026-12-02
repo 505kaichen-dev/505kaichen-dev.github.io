@@ -47,6 +47,19 @@ body.workshop {
 .new-note { background: #eee1ff; border: 2px solid var(--ink); border-radius: .75rem; padding: 1.25rem; }
 .diary-head { display: grid; grid-template-columns: 1fr .68fr; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
 .diary-head img { border: 2px solid var(--ink); border-radius: .7rem; box-shadow: 6px 6px 0 #c2a9f5; }
+.about-journal { padding-block: 1.75rem; }
+.journal-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid #c9b7a3;
+}
+.journal-entry h3 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.journal-entry figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: .5rem; }
+.journal-entry figcaption { margin-top: .4rem; color: var(--muted); font-size: .9rem; }
+.journal-entry a { display: inline-block; margin-top: .65rem; }
 .diary-layout { display: grid; grid-template-columns: minmax(8rem, .8fr) minmax(0, 4fr); gap: clamp(1rem,5vw,5rem); padding-block: 1rem 3rem; }
 .workshop [data-version-nav] { align-self: start; grid-template-columns: repeat(auto-fit,minmax(4rem,1fr)); gap: .45rem; }
 .workshop [data-version-nav] a { border-radius: .5rem; background: #fffaf0; border: 1px solid #9f86ba; text-decoration: none; padding: .4rem .55rem; text-align: center; }
@@ -67,6 +80,7 @@ body.workshop {
 .supply-card .btn { margin-top: 1rem; }
 @media(max-width: 760px) {
   .workbench, .origin .wrap, .modes, .closing, .diary-head, .diary-layout { grid-template-columns: 1fr; }
+  .journal-entry { grid-template-columns: 1fr; }
   .workbench { padding-top: 2.8rem; }
   .work-art { transform: none; box-shadow: 5px 6px 0 #c2a9f5; }
   .mode { margin-right: .35rem; }

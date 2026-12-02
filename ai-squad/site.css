@@ -89,3 +89,16 @@ h3 { font-size: 1.25rem; }
 .chapter-hero { display: grid; grid-template-columns: 1fr .8fr; gap: 2rem; align-items: center; }
 .chapter-hero .hero-art img { aspect-ratio: 1200 / 630; }
 @media (max-width: 760px) { .chapter-hero { grid-template-columns: 1fr; gap: 1.5rem; } }
+.squad-top { gap: .7rem 1rem; }
+.squad-top .squad-nav { flex-wrap: wrap; gap: .25rem clamp(.6rem, 2vw, 1.4rem); }
+.squad-top .squad-nav a, .main-site-link { align-items: center; gap: .35rem; }
+.nav-icon { width: 1rem; height: 1rem; flex: 0 0 auto; }
+.main-site-link { display: inline-flex; min-height: 2.75rem; color: inherit; font-size: .9rem; white-space: nowrap; }
+.about-copy { padding-block: 1.25rem 4rem; }
+.about-copy p { max-width: 45rem; margin-bottom: 1rem; }
+.about-copy h2:not(:first-child) { margin-top: 1.5rem; }
+@media (max-width: 860px) {
+  .squad-top { flex-wrap: wrap; padding-top: .45rem; }
+  .squad-top .squad-nav { flex-basis: 100%; order: 3; justify-content: flex-start; }
+  .squad-top .main-site-link { margin-inline-start: auto; }
+}
