@@ -118,6 +118,7 @@ AI Lab 明文來源是 `X:\index.html` 與其 10 個既有入口，建置工具�
 | 019 | Tone-lab | Guitar Tone Lab — 用綜合效果器玩音色 | build | 合成 Riff、訊號鏈與 12 章練習 |
 | 020 | ai-squad | AI Squad — 把你電腦上的 AI 組成一支小隊 | build | Windows Portable 產品介紹、手冊與 Release Notes |
 | 021 | family-arcade | 把舊筆電改成家庭遊戲館 | explore | 自造日誌，主機端測試完成，雙平板實測待補 |
+| 022 | pipeline-manager | Pipeline Manager — 從一通電話到週會報表 | build | Windows 1.0.0 單機商機管理，產品介紹與操作示範 |
 <!-- CARD_LIST_END -->
 
 ---
@@ -135,7 +136,7 @@ AI Lab 明文來源是 `X:\index.html` 與其 10 個既有入口，建置工具�
 
 1. 判讀子頁面標題、描述、主題風格
 2. 對照分類系統，決定 `data-category`
-3. 給下一個 `data-order` 序號（目前最新為 021，下一張為 022）
+3. 給下一個 `data-order` 序號（目前最新為 022，下一張為 023）
 4. 將新卡片插入 `work-grid`（順序不影響顯示，JS 自動排序）
 5. **更新本文件** 的卡片序號對照表
 6. 輸出完整更新的 `index.html`
@@ -154,6 +155,7 @@ AI Lab 明文來源是 `X:\index.html` 與其 10 個既有入口，建置工具�
 
 | 日期 | 項目 | 說明 |
 |------|------|------|
+| 2026-12-18 | Pipeline Manager 首頁入口 | 新增 Build／Windows 軟體第 022 張卡片，可體驗商機勾選試算、追蹤提醒和跨日週報。 |
 | 2026-12-18 | 家庭遊戲館首頁入口 | 新增 Explore／自造日誌第 021 張卡片，連至〈把舊筆電改成家庭遊戲館〉。主機端測試完成，雙平板實測待補。 |
 | 2026-12-01 | AI Squad 首頁入口 | Build 第 020 張卡片，連至產品介紹、手冊與 Release Notes。 |
 | 2026-11-25 | Guitar Tone Lab 入口封面 | 作品卡 019 與最新發布使用 1200×630 雙角色漫畫封面。 |

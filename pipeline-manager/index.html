@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fcfc">
+  <meta name="description" content="給業務、售前工程師與 BU 的 Windows 單機商機管理工具。把傳統文件的案件清單帶進來，直接看下一步、勾選試算、一起改期，週會分享核對過的進度。">
+  <title>Pipeline Manager 1.0.0 ─ Windows 個人商機管理</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer="" src="assets/icons.js"></script>
+  <script defer="" src="site.js"></script>
+  <meta property="og:image" content="./image/cover.png">
+</head>
+<body id="top"><!-- [COVER] 1200x630 青綠波紋上的 Pipeline Manager 標誌與今日工作清單，呈現業務追蹤三件商機的操作情境，白底 #FFFFFF、深墨色 #0E252D 和青綠色 #087E71 的扁平介面，無人物。 -->
+  <a href="#main" class="skip">跳至主要內容</a>
+  <header class="nav">
+    <div class="shell bar">
+      <a class="wordmark" href="#top" aria-label="Pipeline Manager 首頁"><img src="assets/mark.svg" alt="" width="36" height="36">Pipeline Manager</a>
+      <nav aria-label="主選單" id="navigation">
+        <a href="#features">產品特色</a>
+        <a href="#scenario">互動體驗</a>
+        <button type="button" data-popup="guide">快速上手</button>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <div class="bar-actions">
+        <a class="button night small" href="../" aria-label="回 Kai AI Workshop 首頁"><i data-icon="ArrowLeft"></i>回主站</a>
+        <button class="icon-button hamburger" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="展開選單"><i data-icon="Menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true"><div class="tide"></div></div>
+      <div class="hero-text shell">
+        <button class="news" data-popup="changes"><span><b></b>1.0.0</span> 正式版更新紀錄 <i data-icon="ArrowRight"></i></button>
+        <h1 id="hero-title"><span>少一點整理，</span><span>多一點<em>掌握<svg viewBox="0 0 269 21" preserveAspectRatio="none" aria-hidden="true"><path d="M3 18 Q104 -5 262 10 Q267 11 264 16 C189 7 106 7 5 21 Z"></path></svg></em></span></h1>
+        <p>在 Windows 上離線管理商機。<span>從傳統文件帶入案件，記下來電、做週報。</span></p>
+        <div class="hero-actions">
+          <a class="button primary" href="#scenario"><i data-icon="ChartColumn"></i>互動示範</a>
+          <button class="button secondary" data-tour="dashboard"><i data-icon="CirclePlay"></i>操作導覽</button>
+        </div>
+      </div>
+      <div class="showcase">
+        <button class="hero-window" data-tour="dashboard" aria-label="開啟產品操作導覽，放大 Dashboard 實機畫面">
+          <img src="assets/screens/dashboard.png" alt="Pipeline Manager 總覽，今日優先處理、全部商機與本年度季度預測" width="1420" height="846" fetchpriority="high">
+          <span class="zoom-label"><i data-icon="Expand"></i> 放大預覽</span>
+        </button>
+        <div class="snapshot-caption"><span><i data-icon="Monitor"></i> Windows 實機畫面<span class="sep">·</span>範例資料</span><button class="text-link" data-tour="dashboard">瀏覽全部畫面 <i data-icon="ArrowUpRight"></i></button></div>
+      </div>
+    </section>
+
+    <section class="features shell" id="features" aria-labelledby="features-title">
+      <div class="overline"><span></span>產品特色</div>
+      <h2 id="features-title">一張清單，跟上每個案子</h2>
+      <p class="intro">業務調整追蹤日，售前整理週會重點，BU 核對下季商機。選一項工作，看看實際畫面。</p>
+      <div class="explore">
+        <div id="feature-list" class="steps" aria-label="功能與實機畫面"></div>
+        <div class="feature-stage">
+          <div class="feature-wash">
+            <button id="feature-picture" class="feature-picture" data-tour="selection" aria-label="放大操作畫面">
+              <img id="feature-img" src="assets/screens/selection.png" width="1420" height="940" loading="lazy" alt="清單顯示每案下一步，三件進行中商機合計一千萬元">
+              <span><i data-icon="Expand"></i></span>
+            </button>
+          </div>
+          <div class="feature-foot">
+            <span id="feature-caption"></span>
+            <div class="arrows">
+              <button class="icon-button" data-shift="-1" aria-label="上一項特色"><i data-icon="ArrowLeft"></i></button>
+              <button class="icon-button" data-shift="1" aria-label="下一項特色"><i data-icon="ArrowRight"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scenario" id="scenario" aria-labelledby="scenario-title">
+      <div class="shell demo-tabs" role="group" aria-label="互動體驗">
+        <button type="button" data-example="estimate" aria-controls="estimate" aria-pressed="true">勾選試算</button>
+        <button type="button" data-example="alerts" aria-controls="alerts" aria-pressed="false">追蹤提醒</button>
+        <button type="button" data-example="week" aria-controls="week" aria-pressed="false">跨日週報</button>
+      </div>
+      <div id="estimate" class="shell situation">
+        <div class="situ-copy">
+          <div class="overline"><span></span>互動體驗</div>
+          <h2 id="scenario-title">這幾案，<br>加起來有多少？</h2>
+          <p>若機房擴建延到下季，取消勾選看看還剩多少。再試著把資料備份案加進來。</p>
+          <p class="estimate-extra">也能為勾選的案件一起安排下次追蹤。先預覽每筆新舊日期，確認後儲存。</p>
+          <button class="text-link demo-more" data-tour="batch">看怎麼一次改期 <i data-icon="ArrowUpRight"></i></button>
+        </div>
+        <div class="situ-example">
+          <div class="ticket estimate-ticket">
+            <div class="ticket-top"><h3>進行中商機</h3><button id="reset-estimate" class="text-link"><i data-icon="RefreshCcw"></i>重設</button></div>
+            <div id="sample-deals" role="group" aria-label="勾選要試算的商機">
+              <label><input type="checkbox" checked="" value="420"><span>澄岳科技<small>儲存設備更新</small></span><strong>420 萬</strong></label>
+              <label><input type="checkbox" checked="" value="320"><span>嶼川物流<small>備援機房擴建</small></span><strong>320 萬</strong></label>
+              <label><input type="checkbox" checked="" value="260"><span>禾霽電機<small>核心交換器汰換</small></span><strong>260 萬</strong></label>
+              <label><input type="checkbox" value="180"><span>沐野精密<small>資料備份規劃</small></span><strong>180 萬</strong></label>
+            </div>
+            <output id="estimate-result" aria-live="polite" aria-atomic="true"><span>已選 3 件</span><b>預估 <strong>1,000</strong> 萬</b></output>
+          </div>
+          <p class="case-note">虛構資料，勾選只改變本頁試算結果。</p>
+        </div>
+      </div>
+      <div id="alerts" class="shell situation" hidden="">
+        <div class="situ-copy">
+          <div class="overline"><span></span>互動體驗</div>
+          <h2 id="alerts-title">昨天打了電話，<br>今天為什麼還提醒？</h2>
+          <p>報價至今已過 23 天。昨天打給業務問預算。選一種情況，看看今天會出現哪些提醒。</p>
+          <div class="choices" role="group" aria-label="昨天聯絡的結果">
+            <button data-case="contact" aria-pressed="true"><i data-icon="PhoneCall"></i><span>問過了，還沒有新消息</span><i data-icon="ArrowRight"></i></button>
+            <button data-case="missed" aria-pressed="false"><i data-icon="Phone"></i><span>電話沒接，明天再試</span><i data-icon="ArrowRight"></i></button>
+            <button data-case="wait" aria-pressed="false"><i data-icon="CalendarClock"></i><span>等預算核准，約好下週再追</span><i data-icon="ArrowRight"></i></button>
+            <button data-case="advance" aria-pressed="false"><i data-icon="CircleCheck"></i><span>預算核准，採購時程已確認</span><i data-icon="ArrowRight"></i></button>
+          </div>
+        </div>
+        <div class="situ-example">
+          <div class="ticket">
+            <div class="ticket-top"><div><div class="eyebrow"><span>P2　報價階段</span> 澄岳科技</div><h3>儲存設備更新</h3></div><span class="sim-label">情境示意</span></div>
+            <div class="age-row">
+              <div>上次聯絡<strong id="follow-age">1 <small>天前</small></strong></div>
+              <div>上次實質進展<strong id="age">23 <small>天前</small></strong></div>
+              <div>原廠報備到期<strong class="orange">5 <small>天後</small></strong></div>
+            </div>
+            <div class="case-result" aria-live="polite" aria-atomic="true">
+              <div id="flag" class="warn"><i data-icon="Clock3"></i><strong id="flag-title">仍會提醒案件停滯</strong></div>
+              <p id="case-description"></p>
+            </div>
+            <div class="fixed-result"><i data-icon="ShieldCheck"></i><strong>IBM HW 報備</strong><span>剩 5 天</span></div>
+          </div>
+          <p class="case-note">依 P2 預設 21 天停滯門檻示範。到期提醒獨立計算。</p>
+        </div>
+      </div>
+      <div id="week" class="shell situation" hidden="">
+        <div class="situ-copy">
+          <div class="overline"><span></span>互動體驗</div>
+          <h2 id="week-title">週四先整理，<br>週五再開會。</h2>
+          <p>澄岳科技週一等報價，週四已送達。試著按「補上最新進展」，看看兩天的摘要怎麼保留。</p>
+          <p class="estimate-extra">再切到週五，決定要不要把新案加入週報。自訂至週四，就能回看原本的範圍。</p>
+          <button class="text-link demo-more" data-tour="period">看實際的週報清單 <i data-icon="ArrowUpRight"></i></button>
+        </div>
+        <div class="situ-example">
+          <div class="ticket week-ticket">
+            <div class="ticket-top">
+              <h3>週報預覽</h3>
+              <div role="group" aria-label="模擬今天是" class="day-switch">
+                <button type="button" data-day="17" aria-pressed="true">週四</button>
+                <button type="button" data-day="18" aria-pressed="false">週五</button>
+              </div>
+            </div>
+            <div class="day-strip" aria-hidden="true">
+              <span>一<b>14</b></span><span>二<b>15</b></span><span>三<b>16</b></span>
+              <span>四<b>17</b></span><span>五<b>18</b></span><span>六<b>19</b></span><span>日<b>20</b></span>
+            </div>
+            <div class="week-filter">
+              <strong id="week-span"></strong>
+              <label><input type="checkbox" id="fixed-range">自訂至週四</label>
+            </div>
+            <div id="week-rows" role="group" aria-label="勾選週會要分享的案件">
+              <label><input type="checkbox" checked=""><span>澄岳科技</span><small id="quote-history" aria-live="polite">12/14 等待報價<strong id="quote-update" hidden="">12/17 報價已送達</strong></small></label>
+              <button type="button" id="add-progress" aria-controls="quote-update" aria-expanded="false">補上最新進展</button>
+              <label><input type="checkbox" checked=""><span>禾霽電機</span><small>等待正式訂單</small></label>
+              <label hidden=""><input type="checkbox"><span>沐野精密</span><small>週五新增摘要</small></label>
+            </div>
+            <output id="week-result" aria-live="polite" aria-atomic="true"><strong></strong><span></span></output>
+          </div>
+          <p class="case-note">2026 年 12 月的虛構案例。勾選只影響本頁。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq shell" id="faq" aria-labelledby="faq-title">
+      <div>
+        <div class="overline"><span></span>使用前須知</div>
+        <h2 id="faq-title">常見問題</h2>
+        <button data-popup="guide" class="text-link">查看快速上手指南 <i data-icon="ArrowUpRight"></i></button>
+        <button data-popup="privacy" class="text-link"><i data-icon="ShieldCheck"></i> 隱私與備份說明</button>
+      </div>
+      <div class="questions">
+        <div class="topics" role="group" aria-label="問題分類" hidden="">
+          <button data-topic="start" aria-pressed="true">開始使用</button>
+          <button data-topic="deals" aria-pressed="false">追蹤案件</button>
+          <button data-topic="report" aria-pressed="false">整理週報</button>
+          <button data-topic="data" aria-pressed="false">保護資料</button>
+        </div>
+        <details open="" data-group="start">
+          <summary>需要帳號或連上公司網路嗎？<i data-icon="Plus"></i></summary>
+          <p>不用註冊。這是 Windows x64 個人單機版，解壓後就能離線使用。案件存放在目前 Windows 帳號的本機資料夾，沒有多人即時共編或自動雲端同步。</p>
+        </details>
+        <details>
+          <summary>可以先用範例資料試操作嗎？<i data-icon="Plus"></i></summary>
+          <p>可以。從歡迎畫面或左下角選「體驗範例」，就能試用案件看板、連續追蹤與週報。範例工作區與正式案件分開，離開後會清除範例變更。</p>
+        </details>
+        <details>
+          <summary>業務、售前和 BU 看到的案件會不同嗎？<i data-icon="Plus"></i></summary>
+          <p>角色只影響預設值。Sales 可把自己的姓名帶進「業務」，售前可帶進「協作人員」，BU 預設按品牌看案件。你也能自己選擇常用分組和新案要填的姓名欄位。切換角色不會更動舊案或限制可看的案件。</p>
+          <p>依案件品牌分組時，IBM 和 ibm 會列在同一組，原案保留輸入時的拼法。其他品牌的報備單不會讓同一案重複計入。</p>
+          <button class="text-link" data-tour="brand">看 BU 怎麼追 IBM 案件 <i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>傳統文件裡的案件可以一起帶進來嗎？<i data-icon="Plus"></i></summary>
+          <p>在 Pipeline 點「貼上清單」取得範本。依序整理客戶、案名、業務、階段和預估金額，再從原本的清單複製這些欄位貼上。只有客戶、案名必填，階段支援 P0 到 P3。核對「元」或「萬元」、疑似重複和格式錯誤後，再確認新增。原有案件不會被覆蓋，舊案也不會因為匯入就算成今天有實質進展。</p>
+        </details>
+        <details data-group="deals">
+          <summary>電話打來，手上的案子還沒寫完怎麼辦？<i data-icon="Plus"></i></summary>
+          <p>正式工作區可用 Ctrl + Shift + Space 打開快速記錄。手上還有草稿時，先按 Ctrl + Enter 把新來電存進「待整理」，回去接著編輯。若一行一案，可選「依行拆分」。勾選的行會分別成為一筆，其餘合併留在待整理。多行談同一案時，仍可手動選取一段拆開。</p>
+          
+        </details>
+        <details>
+          <summary>三案約好同一天追，可以只改日期嗎？<i data-icon="Plus"></i></summary>
+          <p>勾選案件後按「批次調整」，指定追蹤日期即可。也可一起改等待對象或追蹤事項。先預覽每案的原值和新值，確認後才儲存。單純改排程不算聯絡，也不會一起改動階段、金額或報備。</p>
+          <button class="text-link" data-tour="batch">看預覽畫面 <i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>同一個客戶又有擴充需求，哪些資料能沿用？<i data-icon="Plus"></i></summary>
+          <p>在未封存案件的「案件資料」點「複製為新案件」。只帶入客戶、業務、協作人員、品牌、產品和類別。新案從 P0 開始，另填案名，原案的金額、成交日期、報備、競爭情報和日誌都留在原案。</p>
+          
+        </details>
+        <details>
+          <summary>只記了「等客戶回覆」，之後找得到嗎？<i data-icon="Plus"></i></summary>
+          <p>可在 Pipeline 搜尋追蹤事項或日誌，清單也會顯示下一步。如果剛匯入的案件還沒有追蹤紀錄，也沒有指定日期，即使已寫下追蹤事項，仍會列在「今日工作」等待安排。按「逐案安排」選擇日期，儲存前就能看見下次提醒。</p>
+          
+        </details>
+        <details>
+          <summary>案件封存後，還會計入預估金額嗎？<i data-icon="Plus"></i></summary>
+          <p>一筆 420 萬的進行中商機封存後，清單總額和勾選小計都會把這 420 萬排除。已簽約的案件封存後，簽約實績仍保留。</p>
+        </details>
+        <details>
+          <summary>為什麼季度預測加起來和 Pipeline 金額不同？<i data-icon="Plus"></i></summary>
+          <p>總金額會跟著篩選條件變動。季度圖只計入該年度已填月份或季度的案件。只填年份的案子會算入全年合計。點圖表下方的金額可查看其他年度或未填成交期間的案件。若最後一案改到別年，原本選的年度仍可查看。已設定年度目標的年份也會保留。</p>
+        </details>
+        <details>
+          <summary>聽說別家廠商也在報價，該怎麼記？<i data-icon="Plus"></i></summary>
+          <p>在案件中新增競爭廠商，記下消息來源和介入狀況。消息還沒證實時只列為注意。確認對方已提案、報價或主導規格後，勾選「已確認競爭情報」，案件就會列入優先處理。對方退出後，這項提醒會停止。</p>
+        </details>
+        <details>
+          <summary>同一案有硬體和維護兩種報備，怎麼追？<i data-icon="Plus"></i></summary>
+          <p>在案件的「原廠報備」分別新增 IBM HW 和 TLS，各自記錄編號、狀態與到期日。追蹤中的 P0 至 P3 案件，報備已核准且填有到期日，就會預設提前 30 天提醒，剩 7 天時提高優先順序。已核准但漏填期限時會提示補上，確定沒有期限可選「無期限」。「今日工作」會把今天到期的報備排在已逾期的報備前面。送件和展延仍需自行向原廠辦理。</p>
+          <button class="text-link" data-tour="dashboard">看今天優先處理的報備 <i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>不再等原廠回覆，怎麼恢復停滯提醒？<i data-icon="Plus"></i></summary>
+          <p>清空「等待對象」並儲存，就會恢復判斷案件是否停滯。即使中間按過「未聯絡上」又取消，原先的暫停也會解除。排好的追蹤日可另外調整。</p>
+        </details>
+        <details>
+          <summary>年度目標填錯了年份，可以移回去嗎？<i data-icon="Plus"></i></summary>
+          <p>在 Forecast 的「年度預測」，選擇存有這筆目標的年份。按「更正年度」，選好正確年份，核對金額與兩個年份，再按「備份並更正」。若正確年份已有目標，程式會保留那筆金額，不會把它蓋掉。</p>
+        </details>
+        <details data-group="report">
+          <summary>週四開著報表到週五，怎麼補看當天進度？<i data-icon="Plus"></i></summary>
+          <p>在 Reports 選「本週」，期間會跟著日期更新。新符合條件的案件要自行勾選。編輯摘要、投影或預覽複製內容時，畫面會先維持當時的期間。想固定日期，就手動指定起日和迄日。若跨週才儲存，請核對提示中的日期，再回到原期間確認勾選。</p>
+          <button class="text-link" data-tour="period">看週報日期和選取範圍 <i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>只改追蹤日期，也要重寫週報嗎？<i data-icon="Plus"></i></summary>
+          <p>只改追蹤日期、調整等待對象，或只記「未聯絡上」，都不會催你補摘要。寫過摘要後，若案件變更階段、跨季延後、暫緩、延期、成交或失標，可到「待複核」查看。暫緩或延期後恢復進行的案件也會提醒。</p>
+        </details>
+        <details>
+          <summary>週五補寫週四的報價進度，會蓋掉週一的摘要嗎？<i data-icon="Plus"></i></summary>
+          <p>在「待複核」按「補上最新進展」，確認週四的異動並填入可分享的內容。週一「等待報價」會保留，週四另列「報價已送達」。若只是改錯字，再選「修訂原文」。舊摘要仍適用時，可以直接「沿用原摘要」。</p>
+          <button class="text-link" data-tour="review">看階段變更後如何複核 <i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>舊版把週四進度寫在週一，還能分開嗎？<i data-icon="Plus"></i></summary>
+          <p>在 Reports 選一段包含週一和週四的期間，按該案的「摘要」。若修訂紀錄能對應到週四的異動，且週四還沒有摘要，就能按「核對進展日期」。先看兩天會各自留下什麼文字，確認後才按「備份並分開儲存」。程式不會自行推測日期或覆蓋另一筆摘要。</p>
+        </details>
+        <details>
+          <summary>複製週報摘要會帶出金額或私人筆記嗎？<i data-icon="Plus"></i></summary>
+          <p>一般週報只複製已勾選且有當期摘要的案件。文字包含預估成交期，不附人員欄，預設不附金額。週會畫面會顯示人員。兩者都不會自動帶出私人日誌。自己寫進摘要的人名、金額仍會保留，投影或貼到群組前請先核對。</p>
+        </details>
+        <details>
+          <summary>開會要用哪一份報表？<i data-icon="Plus"></i></summary>
+          <p>一般週報可在「週會檢視」按「匯出週會報表」，只列已勾選案件，金額依畫面的「顯示金額」開關。自己要看明細時，回「完整報表」匯出含金額的明細。同名檔案已存在時，程式會建議其他檔名，保留舊檔。</p>
+          <button class="text-link" data-tour="meeting">看週會檢視 <i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>沒有週報摘要，也能匯出案件嗎？<i data-icon="Plus"></i></summary>
+          <p>可以。在 Pipeline 勾選後按「匯出已選」。清除勾選後，按「匯出清單」可取得目前的篩選結果。需要連封存案一起帶走時，到 Settings 點「匯出全部案件」。這些清單都不需先寫週報。若要保留完整歷史與設定，請使用「完整備份 ZIP」。</p>
+        </details>
+        
+        <details data-group="data">
+          <summary>幾天沒關程式，還會自動備份嗎？<i data-icon="Plus"></i></summary>
+          <p>會。每天首次開啟既有工作庫時會自動備份。若程式一直開著，跨日後第一次修改資料前會補存當天的快照。本機保留最近 30 份每日備份。要換機或另存到外接硬碟，請使用「完整備份 ZIP」。</p>
+          <button class="text-link" data-popup="privacy">資料會存在哪裡？<i data-icon="ArrowUpRight"></i></button>
+        </details>
+        <details>
+          <summary>資料庫損壞，進不了設定頁怎麼辦？<i data-icon="Plus"></i></summary>
+          <p>啟動時若確認資料庫損壞，請從救援畫面選擇最近可用的備份，或自行指定備份檔。核對檔名、修改時間、案件和待整理筆數，再按「保留原檔並還原」。備份建立後才新增的進度不會自動合併。</p>
+          
+        </details>
+        <details>
+          <summary>換電腦時，怎麼把案件一起帶走？<i data-icon="Plus"></i></summary>
+          <p>舊電腦先儲存修改，在 Settings 選「完整備份 ZIP」。把備份移到新電腦，解壓後執行 App 資料夾內的程式，選「從備份還原」並指定 Data 裡的資料庫。完整備份未加密，含私人工作資料，請妥善保管。</p>
+        </details>
+        <details>
+          <summary>如何檢查版本？程式會自行連網更新嗎？<i data-icon="Plus"></i></summary>
+          <p>在 Settings 點「檢查更新」，指定存放發行 ZIP 的資料夾。程式只比對檔名中的版本號。升級前請先完整備份並關閉舊版，再將新版解壓到新的資料夾。</p>
+        </details>
+      </div>
+    </section>
+    <section class="final-cta" aria-label="快速上手">
+      <div class="shell">
+        <img src="assets/mark.svg" width="54" height="54" alt="">
+        <h2>從手上第一筆商機開始</h2>
+        <p>填入客戶和案名，或從傳統文件貼上案件清單。</p>
+        <button class="button primary" data-popup="guide">快速上手<i data-icon="ArrowRight"></i></button>
+        <span class="release-tag">Windows x64 · 免安裝 · 1.0.0 正式版 · 未簽章</span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell foot">
+      <a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="28" height="28">Pipeline Manager</a>
+      <nav aria-label="頁尾">
+        <button data-popup="guide">快速上手</button>
+        <button data-popup="changes">版本紀錄</button>
+        <button data-popup="privacy">隱私與備份</button>
+        <button data-popup="support">支持開發者</button>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <a href="#top" class="back-top">回到頂部 ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="privacy" aria-labelledby="privacy-title">
+    <div class="sheet-heading"><span class="overline"><span></span>隱私與備份</span><button class="icon-button" data-close="" aria-label="關閉"><i data-icon="X"></i></button></div>
+    <h2 id="privacy-title">案件資料放在哪裡？</h2>
+    <div class="releases">
+      <article><h3>目前的 Windows 帳號</h3>
+        <p>工作庫和自動備份存放在本機。程式不用登入帳號，也不會自動上傳案件。若共用電腦，請各自使用獨立的 Windows 帳號。</p>
+        
+      </article>
+      <article><h3>投影、複製與匯出</h3>
+        <p>週會檢視預設隱藏金額，私人日誌不會自動帶入摘要。請核對手寫內容。完整報表可能含金額、人員與報備資料。複製後的文字會進入系統剪貼簿。</p>
+        <button class="text-link" data-tour="meeting">看週會檢視 <i data-icon="ArrowUpRight"></i></button>
+      </article>
+      <article><h3>完整備份含私人資料</h3>
+        <p>自己建立的完整備份 ZIP 含已儲存的案件、私人日誌、待整理訊息與設定，檔案未加密。請選擇只有授權人員能存取的位置，放在同步資料夾時也請確認分享權限。</p>
+      </article>
+      <article><h3>網站試算</h3>
+        <p>本頁使用虛構案件，不連接你的工作庫。試算只在目前頁面運作，沒有分析追蹤碼或外部字型。</p>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="support" aria-labelledby="support-title">
+    <div class="sheet-heading"><span class="overline"><span></span>支持開發者</span><button class="icon-button" data-close="" aria-label="關閉"><i data-icon="X"></i></button></div>
+    <h2 id="support-title">從自己的工作開始</h2>
+    <p>我做 Pipeline Manager，是為了記住一通電話之後還要追什麼，也讓每週整理進度簡單一點。希望它也能幫你掌握手上的案子。</p>
+    <p class="support-note">目前沒有開放贊助。</p>
+  </dialog>
+
+  
+
+  <dialog class="sheet" id="guide" aria-labelledby="guide-title">
+    <div class="sheet-heading"><span class="overline"><span></span>快速上手</span><button class="icon-button" data-close="" aria-label="關閉"><i data-icon="X"></i></button></div>
+    <h2 id="guide-title">開始追蹤手上的案件</h2>
+    <ol class="guide-list">
+      <li><h3>選擇平常怎麼看案件</h3><p>在 Settings 選擇工作角色，或自行設定依業務、客戶、品牌、產品類別、協作人員分組。填入姓名後，可決定新案要帶入哪一欄。</p></li>
+      <li><h3>先記客戶與案名</h3><p>按「新增案件」或 <kbd>Ctrl</kbd> + <kbd>N</kbd>。客戶、案名必填，業務和私人日誌可留空。要填報價或預估成交期間時，再展開更多欄位。</p></li>
+      <li><h3>從傳統文件貼上清單</h3><p>按「貼上清單」後依範本貼上，核對金額單位、重複和錯誤列。確認匯入後，到「今日工作」按「逐案安排」，排好第一次追蹤。</p></li>
+      <li><h3>在清單裡一起調整</h3><p>點日期直接改下一次追蹤，按 Enter 儲存或 Esc 取消。勾選多案可查看小計，簽約和預估金額分開計算。若要一起改日期、追蹤事項或等待對象，先按「批次調整」再核對預覽。</p></li>
+      <li><h3>留下常看的條件</h3><p>在 Pipeline 展開「更多篩選」。依案件品牌、客戶或協作人員縮小範圍，同時挑幾個階段，再選「本季」並儲存檢視，下次使用會依當時的季度查詢。</p></li>
+      <li><h3>來電時直接掛案，或稍後再整理</h3><p>在正式工作區按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>，記下重點。按「掛案並更新」搜尋案名，選好案件後確認日誌再儲存。還不確定要掛哪案，按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 先存進待整理。</p></li>
+      <li><h3>記下真正聯絡的那一天</h3><p>補登昨天的來電時，把進度日誌的「活動日期」改成昨天。沒接通就按「未聯絡上，明天再追」，需要時再改日期。若已取得預算或確認採購時程，可勾選「本次有實質進展」。</p></li>
+      <li><h3>追蹤到一半，先停一下</h3><p>先儲存本案的異動。連續追蹤時可選「暫停本輪」，下次回 Dashboard 按「繼續追蹤」。只保留最近一輪的位置，未儲存的草稿不會跟著保留。</p></li>
+      <li><h3>週會前，確認分享內容</h3><p>到 Reports 選「本週」，檢查待補和待複核項目。用「查看本期異動」比對私人日誌。按「補上最新進展」另寫本次摘要，若要改舊文再選「修訂原文」。在摘要欄按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 儲存本案。核對日期和勾選，再切到「週會檢視」投影或匯出。</p></li>
+      <li><h3>核對舊資料</h3><p>若舊摘要把兩天的進展寫在一起，先選涵蓋兩天的報表期間。在「摘要」裡看到「核對進展日期」時，確認兩天的內容再按「備份並分開儲存」。年度目標填錯年份，則到 Forecast 選原年份，按「更正年度」，選好新年份再按「備份並更正」。</p></li>
+      <li><h3>換機前，把資料帶走</h3><p>按 Settings 的「完整備份 ZIP」。在新電腦解壓整包，執行 App 資料夾中的程式，按「從備份還原」選取 Data 裡的資料庫。核對案件、私人日誌與待整理訊息後再收起原機。</p></li>
+    </ol>
+    <button class="button primary full" data-tour="welcome">看實際操作畫面<i data-icon="ArrowRight"></i></button>
+  </dialog>
+
+  <dialog class="sheet" id="changes" aria-labelledby="changes-title">
+    <div class="sheet-heading"><span class="overline"><span></span>版本紀錄</span><button class="icon-button" data-close="" aria-label="關閉"><i data-icon="X"></i></button></div>
+    <h2 id="changes-title">近期更新</h2>
+    <div class="releases">
+      <article><h3>1.0.0 <span>正式版</span></h3>
+        <p>週一等報價，週四才送達。直接「補上最新進展」就能保留兩天的進度。若曾在舊版把兩筆合成一筆，可在「摘要」裡選「核對進展日期」，先確認兩天的文字，再備份並分開儲存。</p>
+        <p>年度目標填錯年份時，可在 Forecast 的「年度預測」選「更正年度」。確認後先備份再調整，已經有目標的年份會受到保護。</p>
+        <button class="text-link" data-tour="review">查看週報複核畫面 <i data-icon="ArrowUpRight"></i></button>
+      </article>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+  </dialog>
+
+  <dialog id="tour" aria-labelledby="tour-title">
+    <div class="tour-bar">
+      <strong id="tour-title"></strong>
+      <div><button class="icon-button" id="magnify" aria-pressed="false" aria-label="放大畫面"><i data-icon="ZoomIn"></i></button><button class="icon-button" data-close="" aria-label="關閉導覽"><i data-icon="X"></i></button></div>
+    </div>
+    <div class="tour-stage" tabindex="0" role="region" aria-label="實機畫面，放大後可捲動">
+      <img id="tour-img" width="1420" height="940" alt="">
+    </div>
+    <div class="tour-ctrl">
+      <p id="tour-description" aria-live="polite"></p>
+      <div class="tour-pages"><button class="icon-button" aria-label="上一張" data-slide="-1"><i data-icon="ArrowLeft"></i></button><span id="counter"></span><button class="icon-button" aria-label="下一張" data-slide="1"><i data-icon="ArrowRight"></i></button></div>
+    </div>
+  </dialog>
+
+
+</body></html>

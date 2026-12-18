@@ -471,9 +471,16 @@
     backdrop-filter: blur(4px);
   }
 
+  [data-card-id="pipeline-manager"] .card-title,
+  #latestCard[href="./pipeline-manager/"] .card-title { text-wrap: balance; }
+  @media (max-width: 1160px) {
+    [data-card-id="pipeline-manager"] .card-tag,
+    #latestCard[href="./pipeline-manager/"] .card-tag { top: 4px; left: 6px; font-size: 10px; line-height: 1.1; padding: 2px 7px; }
+  }
   [data-card-id="Tone-lab"] .card-tag,
   #latestCard[href="./Tone-lab/"] .card-tag { top: auto; left: auto; right: 8px; bottom: 8px; }
   @media (max-width: 900px) {
+    #latestCard[href="./pipeline-manager/"] .latest-card-thumb,
     #latestCard[href="./Tone-lab/"] .latest-card-thumb { height: auto; aspect-ratio: 1200 / 630; }
   }
 
@@ -1064,6 +1071,19 @@
 
     <!-- GRID -->
     <div class="work-grid" id="workGrid">
+      <!-- Card: Pipeline Manager -->
+      <a class="work-card reveal" href="./pipeline-manager/" data-category="build" data-card-id="pipeline-manager" data-order="022">
+        <div class="card-thumb">
+          <img src="./pipeline-manager/image/cover.png" alt="Pipeline Manager 今日工作清單，顯示報備到期、需求確認和採購追蹤">
+          <span class="card-tag">Windows 軟體</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Pipeline Manager — 從一通電話到週會報表</div>
+          <div class="card-desc">用 Windows 單機工具記下來電，追蹤商機和原廠報備。試著把週一的「等報價」和週四的「報價已送達」分別列進週報。</div>
+        </div>
+        <div class="card-footer"><div class="card-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg></div></div>
+      </a>
+
       <!-- Card: Family Arcade -->
       <a class="work-card reveal" href="./family-arcade/" data-category="explore" data-card-id="family-arcade" data-order="021">
         <div class="card-thumb">
