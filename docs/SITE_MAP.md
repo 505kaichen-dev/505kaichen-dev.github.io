@@ -45,6 +45,7 @@ index.html（Kai AI Workshop 首頁）
 ├─ 3mf-explorer/index.html（Portable EXE 使用外部雲端分享）
 ├─ fortigate-ipv6-hinet/index.html
 ├─ downloader/index.html（個人使用 Windows Portable 軟體介紹與開發故事）
+├─ family-arcade/index.html（把舊筆電改成家庭遊戲館）
 ├─ ai-squad/index.html（AI Squad 產品網站）
 │  ├─ guide/index.html（使用手冊）
 │  ├─ releases/index.html（Release Notes）

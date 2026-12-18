@@ -53,3 +53,11 @@
 - Web Planner 6 張圖片全部成功載入，本機 HTTP 錯誤 0；所有輸出單檔均小於 100 MB。
 - 額外模擬一般 HTTP／受限環境無 `crypto.subtle`：node-forge 解密、X 首頁與 Storage Wiki 子頁沿用同一工作階段皆通過。
 - 逐一巡覽 X 首頁的 10 個子站入口均成功解密並呈現正確頁面 title；Sprite Player 的 JavaScript 動態 `sprite_sheet.png` 引用已轉為密文 payload 內資產，最終全程站內 HTTP 錯誤 0。
+
+
+## 2026-12-18 家庭遊戲館文章與首頁驗證
+
+- 本次範圍為根首頁與 family-arcade/。Web Station 回傳的文章、樣式、腳本和圖片與部署檔一致，封面為 1200 × 630 PNG。
+- 首頁最新發布指向第 021 張卡片，Explore 顯示、Build 隱藏、全部復原。首頁 47 個相異本機目標路徑均可找到。
+- 以 Chromium 檢查 320 至 1440 px 共十種寬度。文章無水平溢出，玩法切換、預覽圖切換與展開說明均通過。文章頁內錨點及圖示引用無缺漏。
+- 本次為網站測試。雙平板連線與實體手把操作留待另行測試。

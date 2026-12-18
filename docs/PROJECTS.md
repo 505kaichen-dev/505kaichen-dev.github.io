@@ -22,6 +22,7 @@
 | `3mf-explorer/` | Build／Windows 軟體 | `index.html` | 015 | Windows Portable 測試版 |
 | `fortigate-ipv6-hinet/` | Explore／自造日誌／網路技術戰報 | `index.html` | 016 | `PROJECT.md` |
 | `downloader/` | Build／Windows 軟體／開發故事 | `index.html` | 017 | 個人、非商業使用；beta.10 介紹與 OneDrive 下載入口 |
+| `family-arcade/` | Explore／自造日誌 | `index.html` | 021 | 〈把舊筆電改成家庭遊戲館〉，主機端測試完成，雙平板實測待補 |
 | `ai-squad/` | Build／Windows 軟體 | `index.html` | 020 | 產品介紹、App 風格手冊、Release Notes 與下載狀態 |
 | `Tone-lab/` | Build／互動音色實驗室 | `index.html` | 019 | 電吉他教材、A/B 辨聽與訊號鏈 Builder |
 | `wheel-fitment/` | Build／網頁工具 | `index.html` | 018 | 輪胎輪圈尺寸、ET、GPS 校正、進階胎寬與葉子板位置比較 |
@@ -55,4 +56,4 @@
 
 ## 下一張首頁卡片
 
-下一個正式專案使用 `data-order="021"`，並同步更新 `website-maintenance.md`。
+下一個正式專案使用 `data-order="022"`，並同步更新 `website-maintenance.md`。

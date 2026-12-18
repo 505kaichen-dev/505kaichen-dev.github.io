@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把舊筆電改成家庭遊戲館｜Kai AI Workshop</title>
+<meta name="description" content="家裡有一台退下開發工作的筆電，兩台紅米平板，還有兩個想一起玩遊戲的孩子。我用 Sunshine、Moonlight 和 Playnite 做了一座有注音、能用手把選遊戲的家庭遊戲館。">
+<meta name="theme-color" content="#121931">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="把舊筆電改成家庭遊戲館">
+<meta property="og:description" content="一台筆電、兩台平板、兩支手把。從本機雙人賽車到直排注音選單，一個爸爸的家庭串流實作筆記。">
+<meta property="og:image" content="https://505kaichen-dev.github.io/family-arcade/image/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="./style.css">
+<script src="./article.js" defer></script>
+</head>
+<body id="top">
+<!-- [COVER] 1200x630 兩個短髮小學男孩在黃昏客廳各拿手把，桌上兩台平板和後方筆電顯示同一場賽車。復古像素插畫，深靛色 #121931、青綠 #71E3C4 與暖黃 #FFCB65，人物均為虛構。 -->
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="pad" viewBox="0 0 34 22"><path fill="currentColor" d="M6 0h7v2h8V0h7v2h2v4h2v6h2v8h-2v2h-6v-2h-2v-3H10v3H8v2H2v-2H0v-8h2V6h2V2h2Z"/><path fill="#172443" d="M8 5h3v3h3v3h-3v3H8v-3H5V8h3zM21 9h4v4h-4zM25 5h4v4h-4z"/></symbol>
+<symbol id="east" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M1 10h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M10 1v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="spark" viewBox="0 0 18 18"><path fill="currentColor" d="M8 0h2v5h3v2h5v4h-5v2h-3v5H8v-5H5v-2H0V7h5V5h3z"/></symbol>
+</svg>
+<a class="skip" href="#start">跳到文章</a>
+<header class="bar"><div class="shell">
+<a class="brand" href="../index.html#works" aria-label="回 Kai AI Workshop 作品首頁"><svg aria-hidden="true"><use href="#pad"/></svg>Kai <strong>AI Workshop</strong></a>
+<nav aria-label="文章章節"><a href="#wiring">串流架構</a><a href="#menu">注音選單</a><a href="#duo">雙人實測</a><a href="#home">家人怎麼玩</a></nav>
+<a class="back" href="../index.html#works">回作品集 <svg aria-hidden="true"><use href="#east"/></svg></a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="shell">
+<div class="intro">
+<div class="label"><i class="flag"></i> 自造日誌 <span></span> <time datetime="2026-12-18">2026.12.18</time></div>
+<h1 id="headline">把舊筆電改成<br><em>家庭遊戲館</em><svg class="shine" aria-hidden="true"><use href="#spark"/></svg></h1>
+<p>一台退下開發工作的筆電，兩台紅米平板。<br class="wide">再加兩支手把，孩子就能一起尬車嗎？</p>
+<a class="start" href="#start"><svg aria-hidden="true"><use href="#pad"/></svg> 開始閱讀 <svg aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+<figure class="art"><img src="./image/cover.png" fetchpriority="high" width="1200" height="630" alt="像素風情境插畫。客廳裡兄弟倆各拿一支手把，兩台平板顯示同一場賽車，旁邊的筆電負責跑遊戲。"></figure>
+</div></section>
+<article>
+<section id="start" class="shell opening">
+<div class="hook">
+<span class="kicker">開場</span>
+<h2>我本來只打算<br>整理開發環境。</h2>
+</div>
+<div class="prose">
+<p>這台 MSI GP65 原本拿來寫程式。我一邊整理散落各處的專案，準備交給另一台電腦接手，一邊替它想下一份工作。家裡的兄弟倆都會玩 Roblox，手邊也各有一台紅米平板。那就讓這台筆電留在原位，專心跑遊戲好了。</p>
+<p>我一度想到要讓兩個人同時跑不同的遊戲，甚至想過換作業系統。後來把問題縮小了。<strong>一個人想玩就能開，另一個人想加入時，拿起手把就好。</strong>跟以前兩個人坐在同一台電視前一樣，只是這回一人有一個螢幕。</p>
+<aside class="status"><b>目前進度</b> 主機已收進 17 款遊戲，也用兩支虛擬手把測過雙人操作。兩台平板加實體手把的連線、延遲和穩定度，留待家裡實測。</aside>
+</div></section>
+<section id="wiring" class="shell chapter">
+<div class="sectionhead"><span class="kicker">01　串流架構</span><h2>遊戲跑在筆電上，手把接在平板上</h2>
+<p>在 Windows 上執行一份遊戲，讓平板負責顯示畫面、播放聲音，再把每個人的按鍵傳回去。我最想弄清楚的，是第二台平板連進來以後，兩個人各自會看到什麼。</p></div>
+<div class="lab">
+<div class="labtop"><b>切換玩法，看畫面怎麼分</b>
+<div class="modes" role="group" aria-label="模擬玩法"><button type="button" data-mode="one" aria-pressed="false">一個人玩</button><button type="button" data-mode="two" aria-pressed="true">兩人同樂</button><button type="button" data-mode="apart" aria-pressed="false">各玩各的</button></div></div>
+<div class="setup" data-mode="two">
+<figure class="player first"><div class="glass"><img src="./image/race.jpg" alt="第一台看見完整的上下分割畫面" width="1920" height="1080"></div><figcaption><svg aria-hidden="true"><use href="#pad"/></svg> 1P　平板一</figcaption></figure>
+<div class="signal"><span>影音</span><i></i><span>手把</span></div>
+<figure class="host"><div class="glass"><img src="./image/race.jpg" alt="主機只執行一份雙人遊戲" width="1920" height="1080"></div><figcaption>GP65　遊戲主機</figcaption></figure>
+<div class="signal reversed"><span>影音</span><i></i><span>手把</span></div>
+<figure class="player second"><div class="glass"><img src="./image/race.jpg" alt="第二台也看見完整的上下分割畫面" width="1920" height="1080"><span class="screen-note"></span></div><figcaption><svg aria-hidden="true"><use href="#pad"/></svg> 2P　平板二</figcaption></figure>
+</div>
+<div class="labfoot" aria-live="polite"><b id="conclusion">兩台都看得到整場比賽</b><p id="explain">《東方布偶賽車》在主機上把畫面分成上下兩半。兩台平板都會收到完整畫面，每人各開一台車。</p></div>
+</div>
+<p class="caption">串流示意圖，螢幕內使用主機實機截圖。兩台平板共用同一個 Windows 桌面，這套配置無法各開一款遊戲。</p>
+<!-- [CHART] 一台筆電連兩台平板，切換單人和雙人模式，比較共用的遊戲畫面。深藍 #15213C、薄荷 #77E2C5、橘黃 #FFB450 的互動裝置圖，無真人。 -->
+<div class="build">
+<div><h3>我用的設備</h3><p>MSI GP65 Leopard 9SE<br>Core i7-9750H · 32 GB RAM<br>GeForce RTX 2060</p>
+<p>兩台紅米平板、兩支手把，沿用家裡的 Wi-Fi。先把一台平板跑順，才知道第二台加入後有什麼差別。</p></div>
+<div class="steps">
+<h3>三套軟體，照這個順序裝</h3>
+<ol>
+<li><h4><a href="https://playnite.link/">Playnite</a> 整理遊戲</h4><p>先用桌面模式把遊戲加進同一個資料庫。免安裝的遊戲也行，指定執行檔與工作目錄，再切換到全螢幕模式。先在主機試一次，確認能從選單進遊戲，也能退回來。</p></li>
+<li><h4><a href="https://docs.lizardbyte.dev/projects/sunshine/latest/">Sunshine</a> 把畫面送出去</h4><p>在筆電上把 Playnite 的全螢幕程式加到 Sunshine 的應用程式清單。我選 NVIDIA 的 NVENC 負責影像編碼，並把手把設定成 Xbox 360 配置。這樣平板連進來就能直接選遊戲。</p>
+<details><summary>展開看 Playnite 啟動設定</summary><div><p>在 Sunshine 新增一個應用程式，名稱可以叫「Playnite 遊戲館」。工作目錄選 Playnite 安裝資料夾，命令欄填入實際執行檔路徑和啟動參數。我的範例以相對路徑表示。</p>
+<pre><code>".\Playnite.FullscreenApp.exe" --startfullscreen --hidesplashscreen --nolibupdate</code></pre>
+<p>最後一個<a href="https://api.playnite.link/docs/manual/cmdlineArguments.html">參數</a>會略過啟動時的遊戲庫更新。新增遊戲時，我再從桌面模式整理清單。</p></div></details></li>
+<li><h4><a href="https://play.google.com/store/apps/details?id=com.limelight&amp;hl=zh_TW">Moonlight</a> 讓平板接手</h4><p>平板連上家裡的 Wi-Fi，打開 Moonlight，點選主機。第一次由家長在 Sunshine 的配對頁核對裝置，輸入平板顯示的四位數字。兩台都先配好，再開遊戲。</p></li>
+</ol></div></div>
+</section>
+<section id="menu" class="ink">
+<div class="shell gallery">
+<div class="gamecopy">
+<span class="kicker">02　介面開發</span>
+<h2>「這款可以兩個人玩嗎？」</h2>
+<p>我原本想先翻譯遊戲名稱，做到一半才發現，兄弟倆要找的是「合作」和「對戰」，還有選好之後要按哪一顆。封面上的英文可以留著，這幾件事得一眼看懂。</p>
+<p>於是我保留原本的 Playnite 主題，另外做了一套 <strong>GP65 Kids</strong>。每頁六格，封面統一大小，黃框表示現在選到哪裡。國字右邊排上直式注音，跟國小課本一樣。人數則直接掛在遊戲名稱上方。</p>
+<div class="demo" role="group" aria-label="預覽遊戲館實際畫面">
+<button type="button" data-view="library" aria-pressed="true"><kbd>B</kbd> 遊戲清單</button>
+<button type="button" data-view="howto" aria-pressed="false"><kbd>A</kbd> 看玩法</button>
+<button type="button" data-view="race" aria-pressed="false"><kbd>X</kbd> 開始賽車</button>
+</div>
+<details class="behind"><summary>國字旁的注音，我是怎麼排的？</summary>
+<div><p>拿「合作」來說，「合」配 ㄏㄜˊ，「作」配 ㄗㄨㄛˋ。兩個字的注音長度不同，直接從頂端排下來，短的那組就會偏高。</p>
+<p>我用 Python 產生 Playnite 主題的 XAML，把每個國字和讀音當成一組。先算右邊要排幾個符號，再上下置中，聲調另外定位。中文名稱和注音逐款整理，遇到還沒建資料的新遊戲，就先顯示原名。</p>
+<p>封面下方預留固定高度放標題和人數。原圖比例再怎麼不同，移動黃框時，每一格的按鍵位置都不會跟著跳動。</p></div>
+</details>
+</div>
+<figure class="showcase">
+<a href="./image/library.jpg" target="_blank" rel="noopener" aria-label="在新分頁查看目前畫面原圖"><img src="./image/library.jpg" loading="lazy" alt="GP65 Kids 全螢幕選單，六張等大的封面配有注音、遊戲人數及分類" width="1920" height="1080"></a>
+<figcaption><span aria-live="polite" id="shotcap">用方向鍵移動黃框。標示 1–2 的遊戲，一個人也能玩。</span><span>看原圖 ↗</span></figcaption>
+</figure>
+</div>
+<!-- [IMAGE] 1920x1080 GP65 Kids 中文注音選單、玩法與分割賽車，以手把鍵切換。深藍 #14244B、亮黃 #FFDA62 的實機截圖，無真人。 -->
+</section>
+<section id="duo" class="shell chapter">
+<div class="sectionhead">
+<span class="kicker">03　主機實測</span>
+<h2>第二支手把，真的能動到第二個角色嗎？</h2>
+<p>我先留在筆電上測。遊戲能打開只是第一關，接著要讓兩支虛擬手把分別加入，再試著只動其中一支，看看另一隻小象會不會也跟著走。</p>
+</div>
+<div class="pairshots">
+<figure><a href="./image/arena.jpg" target="_blank" rel="noopener"><img src="./image/arena.jpg" loading="lazy" width="1026" height="608" alt="動物炸彈派對，第一與第二個欄位已各有玩家，後兩個欄位仍可加入"></a>
+<figcaption><h3>能不能分別加入？</h3><p>在<a href="https://lateleafgames.itch.io/bomber-barn">《動物炸彈派對》</a>的選角畫面，兩支手把先後按下加入。左邊兩格各有一名玩家，右邊還留著兩個空位。</p></figcaption></figure>
+<figure><a href="./image/coop.jpg" target="_blank" rel="noopener"><img src="./image/coop.jpg" loading="lazy" width="1024" height="768" alt="小象搬箱子，上方藍色關卡與下方橘色關卡各有一隻小象"></a>
+<figcaption><h3>能不能各走各的？</h3><p><a href="https://rohschinken.itch.io/box-buddies">《小象搬箱子》</a>畫面提示鍵盤按鍵，實際上兩支手把能分別移動上下兩隻小象。遇到同色箱子時，兩邊的箱子還會一起動。</p></figcaption></figure>
+</div>
+<!-- [IMAGE] 1024x768 藍橘雙層關卡中的兩隻小象，雙人手把各控制一個角色。天藍 #9CD9E5、橙色 #FCAE51 的手繪遊戲實機截圖，無真人。 -->
+<div class="next">
+<div><span class="kicker">下一輪實測</span><h3>把兩支手把換成兄弟倆手上的那兩支</h3></div>
+<div><p>我的起點是每台 <b>720p、60 fps、10 Mbps</b>。先跑一台，試試轉彎時按下去多久才有反應。再讓另一台加入，確認玩家順序、有沒有卡頓，以及其中一台離開後，另一台能不能繼續。</p><p>這組數字是待測設定。家裡的網路標稱有多快，回答不了過彎時會不會撞牆。</p></div>
+</div>
+</section>
+<section id="home" class="family">
+<div class="shell">
+<div class="sectionhead"><span class="kicker">04　家人怎麼玩</span>
+<h2>家裡那份說明，從平板開始</h2>
+<p>這台筆電平常就開著。遊戲帳號登入、串流程式啟動、首次配對，都是我先處理的事。家人要記得的是怎麼進去、怎麼加入，還有怎麼離開才不會把另一個人的遊戲關掉。</p>
+</div>
+<ol class="routine">
+<li><h3>拿起手把</h3><p>平板連上家裡的 Wi-Fi，每人把自己的手把接到自己的平板，再打開 Moonlight。點選家裡的遊戲主機，進入 Playnite 遊戲館。</p></li>
+<li><h3>等兩個人都進來</h3><p>第二台選同一個遊戲館。如果跳出選單，點「繼續工作階段」。兩台都看到封面後，才由一個人按 X 開遊戲。</p></li>
+<li><h3>從一場賽車開始</h3><p>我選的第一場是<a href="https://honkyhood11.itch.io/touhou-fumo-racing">《東方布偶賽車》</a>。進入 Race! → Quick Race，選角色時，第二個人按 A 加入。進了遊戲就看遊戲自己的按鍵說明。</p></li>
+<li><h3>最後一個人再關</h3><p>一個人先走，按自己平板的系統返回鍵就好。大家都玩完，先存檔、退出遊戲，再從 Moonlight 點回遊戲館，選「結束工作階段」。</p></li>
+</ol>
+<details class="trouble"><summary>第二個人進得來，卻只有一支手把能動？</summary><div><p>先看兩支手把是否各自連到不同平板。把遊戲退回遊戲館，確認兩台平板都連著，再開一次遊戲。有些遊戲只在啟動時找手把。如果還是沒反應，我會回主機檢查 Windows 的遊戲控制器清單，看看能不能分別收到兩支手把的按鍵。</p></div></details>
+</div>
+</section>
+<section id="care" class="shell care"><div class="hook"><span class="kicker">收工之後</span><h2>遊戲留在主機，<br>維護留給我。</h2></div>
+<div class="prose">
+<p>家裡本來就用 NAS 暫存遊戲。我打算沿用這個習慣，挑好要玩的，再把適合直接搬移的遊戲複製到筆電，確認手把和退出方式後才放進選單。需要安裝或授權的遊戲，就走原來的平台流程。存檔可能另放在使用者資料夾，也要一起檢查。</p>
+<p>這次我還留了五款懷舊遊戲。Playnite 負責選遊戲，RetroArch 在背後執行，兄弟倆不用先學會切換模擬器。第一支手把長按返回功能鍵約兩秒就能退出，這是我專門替這五款做的設定。</p>
+<details><summary>全螢幕選單能鎖住 Windows 嗎？</summary><div><p>不能。這台仍然允許鍵盤和滑鼠，快捷鍵也可能切回桌面。我採用獨立的標準使用者帳號。個人資料夾與共享資料的權限仍要另外檢查。這套做法以家中區域網路為範圍，沒有設定外網連入。</p></div></details>
+<p class="ending">下一次要測的，是兄弟倆能不能自己開一場、跑完一場，再把手把放回去。我想把自己留在這場比賽裡的工作，縮到只剩下當裁判。</p>
+</div></section>
+</article>
+</main>
+<footer><div class="shell">
+<div><a class="brand" href="../index.html#works"><svg aria-hidden="true"><use href="#pad"/></svg>Kai <strong>AI Workshop</strong></a><p>自造日誌　／　2026.12.18</p></div>
+<div class="refs"><b>工具與操作資料</b>
+<p><a href="https://docs.lizardbyte.dev/projects/sunshine/latest/">Sunshine</a> · <a href="https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide">Moonlight 配對指南</a> · <a href="https://playnite.link/">Playnite</a> · <a href="https://www.retroarch.com/">RetroArch</a></p>
+<p>封面為 AI 繪製的情境插畫。文中實機截圖取自這台筆電，遊戲圖像由各作品原作者創作。</p></div>
+<a href="#top" class="totop">回頂端 ↑</a>
+</div></footer>
+<!--
+=== 產圖移交摘要 ===
+
+[COVER] 1200x630 兩個短髮小學男孩在黃昏客廳各拿手把，桌上兩台平板和後方筆電顯示同一場賽車。復古像素插畫，深靛色 #121931、青綠 #71E3C4 與暖黃 #FFCB65，人物均為虛構。
+
+[CHART] 一台筆電連兩台平板，切換單人和雙人模式，比較共用的遊戲畫面。深藍 #15213C、薄荷 #77E2C5、橘黃 #FFB450 的互動裝置圖，無真人。
+
+[IMAGE] 1920x1080 GP65 Kids 中文注音選單、玩法與分割賽車，以手把鍵切換。深藍 #14244B、亮黃 #FFDA62 的實機截圖，無真人。
+
+[IMAGE] 1024x768 藍橘雙層關卡中的兩隻小象，雙人手把各控制一個角色。天藍 #9CD9E5、橙色 #FCAE51 的手繪遊戲實機截圖，無真人。
+
+==================
+-->
+</body>
+</html>
