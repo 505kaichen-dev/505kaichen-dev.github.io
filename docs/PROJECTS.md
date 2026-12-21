@@ -23,6 +23,7 @@
 | `fortigate-ipv6-hinet/` | Explore／自造日誌／網路技術戰報 | `index.html` | 016 | `PROJECT.md` |
 | `downloader/` | Build／Windows 軟體／開發故事 | `index.html` | 017 | 個人、非商業使用；beta.10 介紹與 OneDrive 下載入口 |
 | `pipeline-manager/` | Build／Windows 軟體 | `index.html` | 022 | 1.0.0 單機商機管理，產品介紹、操作導覽與互動示範 |
+| `prismix/` | Build／Windows 軟體 | `index.html` | 023 | 1.1.1 Windows 2.1 前級，產品介紹與可試聽的互動面板，下載準備中 |
 | `family-arcade/` | Explore／自造日誌 | `index.html` | 021 | 〈把舊筆電改成家庭遊戲館〉，主機端測試完成，雙平板實測待補 |
 | `ai-squad/` | Build／Windows 軟體 | `index.html` | 020 | 產品介紹、App 風格手冊、Release Notes 與下載狀態 |
 | `Tone-lab/` | Build／互動音色實驗室 | `index.html` | 019 | 電吉他教材、A/B 辨聽與訊號鏈 Builder |
@@ -57,4 +58,4 @@
 
 ## 下一張首頁卡片
 
-下一個正式專案使用 `data-order="023"`，並同步更新 `website-maintenance.md`。
+下一個正式專案使用 `data-order="024"`，並同步更新 `website-maintenance.md`。

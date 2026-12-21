@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F13">
+<title>EQ 板模 · Prismix</title>
+<meta name="description" content="試聽與下載十二組 Prismix 10 段 EQ 板模，也可以帶到面板自己調整。">
+<meta property="og:title" content="EQ 板模 · Prismix">
+<meta property="og:description" content="試聽與下載十二組 Prismix 10 段 EQ 板模，也可以帶到面板自己調整。">
+<meta property="og:image" content="https://505kaichen-dev.github.io/prismix/image/cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="image/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <script defer src="prism.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body id="top" data-page="eq">
+
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Prismix 首頁"><img src="image/mark.svg" alt="" width="28" height="28">Prismix</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">選單 <span aria-hidden="true">☰</span></button>
+ <nav id="links" aria-label="主選單"><a href="index.html">產品首頁</a><a href="story.html">開發故事</a><a href="listening.html">使用情境</a><a href="demo.html">互動體驗</a><a href="eq.html" aria-current="page">EQ 板模</a><a href="support.html">下載與支援</a><a class="home" href="../index.html">回主站 ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap intro"><div class="eyebrow">EQ LIBRARY　 /　 12 組板模</div><h1>不想一段一段調？先套一組。</h1><p>先轉小音量，挑一組試聽。喜歡的可以帶到網頁面板微調，或下載到 Prismix，用「板模」裡的「匯入」加入清單。</p></div><section class="templates" id="templates" aria-labelledby="templates-t">
+  <div class="wrap">
+    <h2 class="sr" id="templates-t">內建板模</h2><div class="bar" role="group" aria-label="播放與示範">
+      <button class="btn main" type="button" data-play><span data-play-text>播放聲音</span></button>
+      <div class="seg" role="group" aria-label="聲音來源">
+        <button type="button" data-src="band" aria-pressed="true">樂團</button>
+        <button type="button" data-src="low" aria-pressed="false">只有低音</button>
+        <button type="button" data-src="noise" aria-pressed="false">粉紅噪音</button>
+      </div>
+      <div class="audition" role="status"></div>
+    </div><div class="library-line"><span id="current" role="status">點選下方板模，直接聽聽差別。</span><a class="next" id="edit" href="demo.html">到面板微調 →</a></div><ul class="cards">
+      <li data-eq="eq/bass.json"><h3>低音加強</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>大鼓和貝斯更有份量，SUB 會明顯變大聲。</p><div><button type="button" aria-label="試聽低音加強" disabled>試聽</button><a href="eq/bass.json" download="低音加強.json" aria-label="下載低音加強">下載</a></div></li>
+      <li data-eq="eq/tight.json"><h3>低音收斂</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>低音轟轟的、房間有嗡嗡聲時用。</p><div><button type="button" aria-label="試聽低音收斂" disabled>試聽</button><a href="eq/tight.json" download="低音收斂.json" aria-label="下載低音收斂">下載</a></div></li>
+      <li data-eq="eq/voice.json"><h3>人聲清楚</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>Podcast、新聞和口白往前站。</p><div><button type="button" aria-label="試聽人聲清楚" disabled>試聽</button><a href="eq/voice.json" download="人聲清楚.json" aria-label="下載人聲清楚">下載</a></div></li>
+      <li data-eq="eq/pop.json"><h3>流行</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>低音和高音都多一點，中間保持自然。</p><div><button type="button" aria-label="試聽流行" disabled>試聽</button><a href="eq/pop.json" download="流行.json" aria-label="下載流行">下載</a></div></li>
+      <li data-eq="eq/rock.json"><h3>搖滾</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>鼓和吉他更衝，中間退一點。</p><div><button type="button" aria-label="試聽搖滾" disabled>試聽</button><a href="eq/rock.json" download="搖滾.json" aria-label="下載搖滾">下載</a></div></li>
+      <li data-eq="eq/electronic.json"><h3>電子</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>低頻更猛，高頻更亮。</p><div><button type="button" aria-label="試聽電子" disabled>試聽</button><a href="eq/electronic.json" download="電子.json" aria-label="下載電子">下載</a></div></li>
+      <li data-eq="eq/acoustic.json"><h3>爵士原聲</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>輕輕加一點溫度和空氣感。</p><div><button type="button" aria-label="試聽爵士原聲" disabled>試聽</button><a href="eq/acoustic.json" download="爵士原聲.json" aria-label="下載爵士原聲">下載</a></div></li>
+      <li data-eq="eq/quiet.json"><h3>小聲聽</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>音量很小時，補回聽不太到的低音和高音。</p><div><button type="button" aria-label="試聽小聲聽" disabled>試聽</button><a href="eq/quiet.json" download="小聲聽.json" aria-label="下載小聲聽">下載</a></div></li>
+      <li data-eq="eq/night.json"><h3>夜間</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>把低音收起來，對白留著，比較不吵鄰居。</p><div><button type="button" aria-label="試聽夜間" disabled>試聽</button><a href="eq/night.json" download="夜間.json" aria-label="下載夜間">下載</a></div></li>
+      <li data-eq="eq/soft.json"><h3>高音柔和</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>高音太刺、聽久會累時用。</p><div><button type="button" aria-label="試聽高音柔和" disabled>試聽</button><a href="eq/soft.json" download="高音柔和.json" aria-label="下載高音柔和">下載</a></div></li>
+      <li data-eq="eq/film.json"><h3>電影</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>對白稍微往前，Mode 2 原本的設定。</p><div><button type="button" aria-label="試聽電影" disabled>試聽</button><a href="eq/film.json" download="電影.json" aria-label="下載電影">下載</a></div></li>
+      <li data-eq="eq/game.json"><h3>遊戲</h3><svg viewBox="0 0 270 84" aria-hidden="true"></svg><p>少一點轟隆，腳步聲更清楚，Mode 3 原本的設定。</p><div><button type="button" aria-label="試聽遊戲" disabled>試聽</button><a href="eq/game.json" download="遊戲.json" aria-label="下載遊戲">下載</a></div></li>
+    </ul>
+    <div class="three small">
+      <p><b>一組就是一個小檔案</b>裡面只有 10 個頻率和各自的 dB，用記事本就看得懂，也可以直接改。</p>
+      <p><b>下載後用「匯入」加進去</b>匯入只會加進清單，不會馬上改變聲音。滑過名稱先看曲線，點下去就能試聽。</p>
+      <p><b>自己調的也能存、能分享</b>按「另存新檔」取個名稱就多一組。這裡救不回你自己調的，重要的記得匯出一份。</p>
+    </div>
+  </div>
+</section>
+</main>
+<button class="stop" type="button" data-play>■　停止試聽</button>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="image/mark.svg" alt="" width="24" height="24">Prismix</a>
+    <p>Prismix 不隸屬於 Equalizer APO 專案。網頁裡的音樂由瀏覽器即時合成。</p>
+    <a href="../index.html">Kai AI Workshop</a>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

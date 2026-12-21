@@ -46,6 +46,7 @@ index.html（Kai AI Workshop 首頁）
 ├─ fortigate-ipv6-hinet/index.html
 ├─ downloader/index.html（個人使用 Windows Portable 軟體介紹與開發故事）
 ├─ pipeline-manager/index.html（Pipeline Manager 單機商機管理工具介紹與互動示範）
+├─ prismix/index.html（Prismix Windows 2.1 前級軟體介紹與可試聽的互動面板）
 ├─ family-arcade/index.html（把舊筆電改成家庭遊戲館）
 ├─ ai-squad/index.html（AI Squad 產品網站）
 │  ├─ guide/index.html（使用手冊）

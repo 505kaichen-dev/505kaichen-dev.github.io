@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F13">
+<title>開發故事 · Prismix</title>
+<meta name="description" content="從桌下的底噪、一條改接的訊號線，到三顆旋鈕。這是我開發 Prismix 的起點。">
+<meta property="og:title" content="開發故事 · Prismix">
+<meta property="og:description" content="從桌下的底噪、一條改接的訊號線，到三顆旋鈕。這是我開發 Prismix 的起點。">
+<meta property="og:image" content="https://505kaichen-dev.github.io/prismix/image/cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="image/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="story">
+
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Prismix 首頁"><img src="image/mark.svg" alt="" width="28" height="28">Prismix</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">選單 <span aria-hidden="true">☰</span></button>
+ <nav id="links" aria-label="主選單"><a href="index.html">產品首頁</a><a href="story.html" aria-current="page">開發故事</a><a href="listening.html">使用情境</a><a href="demo.html">互動體驗</a><a href="eq.html">EQ 板模</a><a href="support.html">下載與支援</a><a class="home" href="../index.html">回主站 ↗</a></nav>
+</div></header>
+<main id="main">
+
+<article class="wrap narrative">
+ <div class="duo opening">
+  <div><div class="eyebrow">開發故事　 /　 KAI</div>
+  <h1>我只是想讓<br>重低音安靜一點。</h1>
+  <p class="deck">結果，我做了一台數位前級。</p>
+  <p>我桌上是一對 Klipsch KD-400，桌下是一顆 Klipsch R-8SW 主動式重低音。原本電腦接到 KD-400，再從它的 SUB OUT 接到重低音。</p>
+  <p>接上去的第一天，我就發現了一件怪事。</p></div>
+  <!-- [IMAGE] 1200x800 深夜的電腦桌下，一顆重低音旁有微弱的藍色波紋，螢幕上的音樂已經暫停，日系半寫實數位插畫，深墨 #0E0F13、藍光 #60A5FA、暖橘 #FF9F3D。 -->
+<img class="art" src="image/hum.webp" alt="深夜的電腦桌下，一顆重低音旁有微弱的藍色波紋，螢幕上的音樂已經暫停" width="1200" height="800" fetchpriority="high">
+ </div>
+ <section class="prose"><h2>音樂停了，<wbr>重低音卻還沒安靜。</h2>
+ <p>只要音樂一停，桌底下就會傳來一個聲音。</p>
+ <p class="hum">嗚…………</p>
+ <p>聲音其實很淡。可是這顆八吋的重低音朝地板發聲，又剛好擺在我的電腦桌底下。到了晚上，房間一安靜，我就聽得特別清楚。</p>
+ <p>奇妙的是，哪怕只用很小的音量播放音樂，那個聲音就聽不見了。</p>
+ <p>按下暫停。</p><p class="hum">嗚…………</p><p>馬上又來了。</p>
+ <p>到底是設備、接線，還是我住的這棟老房子的電氣環境？我沒做量測，說不上來。</p>
+ <p>寫程式我還可以試試。要我把整棟房子的電路重新拉一遍，就超出我的 DIY 能力範圍了。</p></section>
+ <section class="spread"><div class="prose">
+ <h2>等等，我的主機板就有 SUB 輸出啊！</h2>
+ <p>主機板支援多聲道輸出，背後就有獨立的 C/SUB 孔。那我為什麼一定要經過 KD-400 的 SUB OUT？</p>
+ <p>我把主喇叭接到前置輸出，重低音直接接上主機板的 C/SUB 孔。</p></div>
+ <!-- [CHART] 同一套桌面音響改接前後，以綠 #3DDC84 與橘 #FF9F3D 標示兩路訊號，深色技術線圖，無人物。 -->
+ <div class="routes"><figure class="routing"><figcaption>原本，從主喇叭接到 SUB</figcaption>
+<svg viewBox="0 0 400 232" role="img" aria-label="電腦接 KD-400，再由 SUB OUT 接 R-8SW">
+ <g fill="#24272f" stroke="#555967"><rect x="12" y="20" width="111" height="174" rx="8"/><rect x="261" y="20" width="127" height="64" rx="8"/><rect x="261" y="148" width="127" height="64" rx="8"/></g>
+ <path d="M111 53H261l-8 -6m8 6-8 6" fill="none" stroke="#3ddc84" stroke-width="3"/>
+ <path d="M324 84V148l-6 -8m6 8 6 -8" fill="none" stroke="#ff9f3d" stroke-width="3"/>
+ <circle cx="111" cy="53" r="6" fill="#3ddc84"/><circle cx="111" cy="180" r="6" fill="#64646d"/>
+ <g font-size="16" fill="#f4f4f5" text-anchor="middle"><text x="66" y="112">電腦</text><text x="324" y="46">KD-400</text><text x="324" y="68">主喇叭</text><text x="324" y="174">R-8SW</text><text x="324" y="196">重低音</text>
+ <text x="191" y="40" fill="#3ddc84">音訊輸出</text><text x="265" y="122" fill="#ff9f3d">SUB OUT</text></g></svg></figure><figure class="routing"><figcaption>現在，兩路分開接</figcaption>
+<svg viewBox="0 0 400 232" role="img" aria-label="電腦 FRONT 接 KD-400，C/SUB 接 R-8SW">
+ <g fill="#24272f" stroke="#555967"><rect x="12" y="20" width="111" height="174" rx="8"/><rect x="261" y="20" width="127" height="64" rx="8"/><rect x="261" y="148" width="127" height="64" rx="8"/></g>
+ <path d="M111 53H261l-8 -6m8 6-8 6" fill="none" stroke="#3ddc84" stroke-width="3"/>
+ <path d="M111 180H261l-8 -6m8 6-8 6" fill="none" stroke="#ff9f3d" stroke-width="3"/>
+ <circle cx="111" cy="53" r="6" fill="#3ddc84"/><circle cx="111" cy="180" r="6" fill="#ff9f3d"/>
+ <g font-size="16" fill="#f4f4f5" text-anchor="middle"><text x="66" y="112">電腦</text><text x="324" y="46">KD-400</text><text x="324" y="68">主喇叭</text><text x="324" y="174">R-8SW</text><text x="324" y="196">重低音</text>
+ <text x="191" y="40" fill="#3ddc84">FRONT</text><text x="191" y="166" fill="#ff9f3d">C/SUB</text></g></svg></figure></div>
+ <div class="prose"><h2>安靜了。</h2><p>即使到了深夜，按下暫停，桌底下那個聲音也聽不見了。</p>
+ <p>在我這套設備上，光是改接就解決了困擾。也許我的主機板音訊輸出真的還不錯。🤣</p></div></section>
+ <section class="prose"><h2>既然都接到電腦了，乾脆自己控制吧。</h2>
+ <p>以前想單獨調整重低音，得先找到 KD-400 的遙控器。操作起來不太直覺，我也沒辦法自己選主喇叭和 SUB 在哪個頻率交接。</p>
+ <p>有些歌，我想多聽一點低音。有些電影，我想讓重低音收斂一點。有時候我只是想換個分頻點，聽聽同一首歌會有什麼不同的風味。</p>
+ <p>我找了一圈，始終沒找到一套符合自己使用習慣的軟體。</p><p class="deck">那就自己寫吧。</p></section>
+ <section class="duo reverse"><div><!-- [IMAGE] 1200x800 桌上的三旋鈕巨集鍵盤，右手正伸向控制器，日系半寫實數位插畫，深墨 #0E0F13、藍光 #60A5FA、暖橘 #FF9F3D。 -->
+<img class="art" src="image/knobs.webp" alt="桌上的三旋鈕巨集鍵盤，右手正伸向控制器" width="1200" height="800" loading="lazy"></div><div><h2>剛好，我桌上有一把巨集鍵盤。</h2>
+ <p>三顆可以旋轉、也可以按下的旋鈕，九顆可以自訂功能的按鍵。</p>
+ <p>這不就是一台現成的音響控制器嗎？</p>
+ <p>調整音量、改變分頻、切換音色，甚至控制音樂播放，伸手就能完成。</p></div></section>
+ <section class="prose"><h2>三顆旋鈕，就是我每天用的控制台。</h2>
+ <p>只有在測試音響、調整兩邊比例時，我才會動到 FRONT。平常這三顆旋鈕，我是這樣分配的。</p>
+ <div class="mapping"><div><b>CROSSOVER</b>低頻怎麼分</div><div><b>SUB</b>低頻有多少</div><div><b>MASTER</b>整體有多大聲</div></div>
+ <p>晚上想小聲聽音樂，轉一下 MASTER。低音少了點，再補一下 SUB。想換個風味，就轉轉分頻那一顆。</p>
+ <a class="next" href="demo.html#pad">試轉我的三顆旋鈕 <span aria-hidden="true">→</span></a></section>
+ <section class="prose finale"><h2>從 MediaPad 到 Prismix</h2><p>最初，我叫它 MediaPad。後來陸續加了主動分頻、低中高音、10 段 EQ、即時頻譜、板模、快捷鍵和螢幕提示。沒有巨集鍵盤，也能直接用面板控制整套音響。</p>
+ <p>於是，我替它取了一個新名字。</p>
+ <div class="wordmark">Prismix</div><div class="eyebrow">PRISM　×　MIX</div>
+ <p>稜鏡把一道光拆成不同的顏色。Prismix 讓我調整聲音裡的不同頻率，再把它們分給主喇叭和重低音。</p>
+ <p>這就是我每天使用的 Windows 2.1 數位前級。</p><a class="next" href="listening.html">看看我平常怎麼用 <span aria-hidden="true">→</span></a></section>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="image/mark.svg" alt="" width="24" height="24">Prismix</a>
+    <p>Prismix 不隸屬於 Equalizer APO 專案。網頁裡的音樂由瀏覽器即時合成。</p>
+    <a href="../index.html">Kai AI Workshop</a>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

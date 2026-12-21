@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F13">
+<title>Prismix ─ Windows 上的 2.1 數位前級</title>
+<meta name="description" content="Windows 上的 2.1 數位前級。調整分頻、SUB 和總音量，玩玩有聲音的互動面板。">
+<meta property="og:title" content="Prismix ─ Windows 上的 2.1 數位前級">
+<meta property="og:description" content="Windows 上的 2.1 數位前級。調整分頻、SUB 和總音量，玩玩有聲音的互動面板。">
+<meta property="og:image" content="https://505kaichen-dev.github.io/prismix/image/cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="image/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <script defer src="prism.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body id="top" data-page="index">
+<!-- [COVER] 1200x630 一道白色聲波從左側射入玻璃稜鏡，向右拆成十條由藍到桃紅的波形，低頻寬而慢、高頻細而密，左下角是 Prismix 字樣與「Windows 上的 2.1 前級」，深墨底 #0E0F13、白 #F4F4F5、藍 #60A5FA 到桃紅 #FF4D8D 的光譜，極簡科技海報風格，無人物 -->
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Prismix 首頁"><img src="image/mark.svg" alt="" width="28" height="28">Prismix</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">選單 <span aria-hidden="true">☰</span></button>
+ <nav id="links" aria-label="主選單"><a href="index.html" aria-current="page">產品首頁</a><a href="story.html">開發故事</a><a href="listening.html">使用情境</a><a href="demo.html">互動體驗</a><a href="eq.html">EQ 板模</a><a href="support.html">下載與支援</a><a class="home" href="../index.html">回主站 ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="name">
+  <canvas id="prism" role="img" aria-label="一道白色聲波射入稜鏡，拆成從 31 Hz 到 16 kHz 的十條彩色波形"></canvas>
+  <div class="wrap">
+    <div class="pitch">
+      <h1 id="name">Prismix</h1>
+      <p class="lead">Windows 上的 2.1 數位前級</p>
+      <p class="what">一道聲音進來，拆成十段讓你調，<br>再分給主喇叭和重低音。</p>
+      <div class="go">
+        <button class="btn main" type="button" data-play><span data-play-text>播放聲音</span></button>
+        <a class="btn" href="demo.html">直接試玩</a><a class="fit-link" href="support.html#fit">我的電腦能用嗎？</a>
+      </div>
+      <p class="tip">先把電腦音量轉小。播放後，碰一碰彩色的線，那一段會變大聲。</p>
+    </div>
+  </div>
+</section>
+<section class="wrap features">
+  <div class="eyebrow">PRISMIX　 /　 2.1 AUDIO</div>
+  <h2>一對喜歡的喇叭，<br>一顆喜歡的重低音。</h2>
+  <p>兩邊各接到主機板，由 Prismix 控制音量、分頻和音色。搭配一把有旋鈕的巨集鍵盤，桌上就多了一台自己的音響控制器。</p>
+  <div class="featurelist">
+  <a href="demo.html"><small>01　↗</small><b>分開調音量</b>FRONT、SUB、MASTER 都能單獨調整和靜音。想讓低音多一點，轉 SUB 就好。</a><a href="listening.html#cross"><small>02　↗</small><b>自由選分頻點</b>40～200 Hz，每格 5 Hz。試試同一首歌，換個頻率讓主喇叭和 SUB 交接。</a><a href="eq.html"><small>03　↗</small><b>兩段式調音</b>低音、中音、高音先調好，再用 10 段 EQ 細修。常聽的三組，放進面板隨時切換。</a><a href="demo.html#pad"><small>04　↗</small><b>三顆旋鈕，隨手就能調</b>用巨集鍵盤控制分頻、SUB 和總音量。只有一般鍵盤，也能設定快捷鍵。</a>
+  </div>
+  <div class="require">需要 Windows 10／11 x64、5.1 或 7.1 類比輸出、主動式 SUB 和 Equalizer APO。 <a class="next" href="support.html#fit">檢查相容性 <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="screens" id="screens"><div class="wrap">
+ <div class="head"><h2>看得見，也聽得見。</h2><p>每支 EQ 推桿都對準上方頻譜的同一個頻率。選一張實機畫面，點圖可以放大。</p></div>
+ <div class="switches" aria-label="實機畫面"><button data-shot="0">完整面板</button><button data-shot="1">低音與 PEAK</button><button data-shot="2">精簡面板</button><button data-shot="3">軟體說明</button></div>
+ <div class="gallery"><figure class="s-panel"><button type="button" data-zoom><img src="image/panel.png" width="1182" height="656" loading="lazy" alt="Prismix 主面板：左邊是音量、音色、EQ 模式和分頻，右邊是即時頻譜和十支 EQ 推桿"></button><figcaption>左邊控制音量、音色和分頻，右邊是即時頻譜和 10 段 EQ。每支推桿都對準圖上的同一個頻率。</figcaption></figure>
+<figure class="s-limit"><button type="button" data-zoom><img src="image/limit.png" width="1182" height="656" loading="lazy" alt="低音加強後，SUB 的藍線高過 0 dB，FRONT 和 SUB 的 PEAK 紅燈都亮起"></button><figcaption>低音加多少，SUB 就多多少。FRONT 和 SUB 的 PEAK 燈只看真實訊號，頂到數位滿格才亮。</figcaption></figure>
+<figure class="s-folded"><button type="button" data-zoom><img src="image/folded.png" width="482" height="656" loading="lazy" alt="收起右半邊的 Prismix 小面板"></button><figcaption>收起右邊，只留常用的控制。</figcaption></figure>
+<figure class="s-help"><button type="button" data-zoom><img src="image/help.png" width="802" height="622" loading="lazy" alt="Prismix 的軟體說明視窗"></button><figcaption>說明就在軟體裡，從接線、分頻到沒聲音怎麼辦。</figcaption></figure></div>
+ <a class="next" href="demo.html">試玩互動面板 <span aria-hidden="true">→</span></a>
+</div></section>
+<section class="wrap duo preview">
+ <div><!-- [IMAGE] 1200x800 夜深了，坐在電腦前聽歌，伸手調整桌上的旋鈕，日系半寫實數位插畫，深墨 #0E0F13、藍光 #60A5FA、暖橘 #FF9F3D。 -->
+<img class="art" src="image/night.webp" alt="夜深了，坐在電腦前聽歌，伸手調整桌上的旋鈕" width="1200" height="800" loading="lazy"></div><div><div class="eyebrow">日常聆聽</div><h2>聲音轉小了，<br>低音再補一點。</h2>
+ <p>深夜聽音樂，我會先把 MASTER 轉小，再慢慢補回 SUB。兩顆旋鈕就在手邊。</p>
+ <a class="next" href="listening.html">看看六個使用情境 <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="wrap duo preview reverse">
+ <div><!-- [IMAGE] 1200x800 深夜的電腦桌下，一顆重低音旁有微弱的藍色波紋，螢幕上的音樂已經暫停，日系半寫實數位插畫，深墨 #0E0F13、藍光 #60A5FA、暖橘 #FF9F3D。 -->
+<img class="art" src="image/hum.webp" alt="深夜的電腦桌下，一顆重低音旁有微弱的藍色波紋，螢幕上的音樂已經暫停" width="1200" height="800" loading="lazy"></div><div><div class="eyebrow">開發故事</div><h2>我只是想讓<br>重低音安靜一點。</h2>
+ <p>結果，我做了一台數位前級。故事得從桌底下那一聲「嗚……」說起。</p>
+ <a class="next" href="story.html">閱讀完整的開發故事 <span aria-hidden="true">→</span></a></div>
+</section>
+</main>
+<button class="stop" type="button" data-play>■　停止試聽</button>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="image/mark.svg" alt="" width="24" height="24">Prismix</a>
+    <p>Prismix 不隸屬於 Equalizer APO 專案。網頁裡的音樂由瀏覽器即時合成。</p>
+    <a href="../index.html">Kai AI Workshop</a>
+  </div>
+</footer>
+
+
+<dialog id="zoom" aria-label="放大的實機畫面"><button type="button" aria-label="關閉">關閉</button><img alt=""></dialog>
+</body>
+</html>

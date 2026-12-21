@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F13">
+<title>下載與支援 · Prismix</title>
+<meta name="description" content="Prismix 硬體相容性、接線、Equalizer APO 安裝、巨集鍵盤設定、規格與常見問題。">
+<meta property="og:title" content="下載與支援 · Prismix">
+<meta property="og:description" content="Prismix 硬體相容性、接線、Equalizer APO 安裝、巨集鍵盤設定、規格與常見問題。">
+<meta property="og:image" content="https://505kaichen-dev.github.io/prismix/image/cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="image/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="support">
+
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Prismix 首頁"><img src="image/mark.svg" alt="" width="28" height="28">Prismix</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">選單 <span aria-hidden="true">☰</span></button>
+ <nav id="links" aria-label="主選單"><a href="index.html">產品首頁</a><a href="story.html">開發故事</a><a href="listening.html">使用情境</a><a href="demo.html">互動體驗</a><a href="eq.html">EQ 板模</a><a href="support.html" aria-current="page">下載與支援</a><a class="home" href="../index.html">回主站 ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap intro"><div class="eyebrow">PRISMIX　 /　 WINDOWS x64</div><h1>下載與支援</h1><p>Prismix 1.1.1　·　安裝檔準備中。先確認電腦的輸出孔與喇叭，再看接線和設定方式。</p></div><div class="wrap anchors"><a href="#fit">相容性檢查</a><a href="#guide">第一次設定</a><a href="#keys">巨集鍵盤</a><a href="#spec">規格與 FAQ</a><a href="#download">版本紀錄</a></div><section class="fit" id="fit" aria-labelledby="fit-t">
+  <div class="wrap split">
+    <form id="check" aria-labelledby="fit-t">
+      <h2 id="fit-t">你的電腦能不能用</h2>
+      <p>關鍵是有沒有獨立的 C/SUB 孔。沒有那個孔，硬體就沒有 SUB 這一路，改設定也變不出來。SUB 一定要是主動式的：自己有擴大機、要插電。</p>
+      <fieldset><legend>聲音從哪裡接出去？</legend>
+        <label><input type="radio" name="out" value="51" checked>主機板或音效卡，有 5.1／7.1 和 C/SUB 孔</label>
+        <label><input type="radio" name="out" value="20">只有一個耳機孔，或兩聲道的 USB DAC</label>
+        <label><input type="radio" name="out" value="bt">藍牙，或光纖輸出</label>
+      </fieldset>
+      <fieldset><legend>喇叭是哪一種？</legend>
+        <label><input type="radio" name="spk" value="active" checked>主動式喇叭，加一顆主動式 SUB</label>
+        <label><input type="radio" name="spk" value="passive">被動式主喇叭另接擴大機，加一顆主動式 SUB</label>
+        <label><input type="radio" name="spk" value="nosub">只有一對喇叭，沒有 SUB</label>
+      </fieldset>
+      <fieldset><legend>作業系統？</legend>
+        <label><input type="radio" name="os" value="win" checked>Windows 10 或 11，64 位元</label>
+        <label><input type="radio" name="os" value="other">其他</label>
+      </fieldset>
+      <output id="verdict" for="check"></output>
+    </form>
+    <figure class="wire">
+      <svg viewBox="0 0 560 470" role="img" aria-label="接線示意：主機板綠色孔接主喇叭，橘色 C/SUB 孔接重低音">
+        <defs>
+          <linearGradient id="box" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34353D"/><stop offset="1" stop-color="#232429"/></linearGradient>
+          <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CCD4"/><stop offset="1" stop-color="#9DA1AC"/></linearGradient>
+        </defs>
+        <path d="M112 120 C230 120 220 70 312 74" fill="none" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/>
+        <path d="M112 120 C200 116 190 10 320 10 C430 10 474 4 474 34" fill="none" stroke="#3DDC84" stroke-width="5" stroke-linecap="round"/>
+        <path d="M112 262 C220 262 230 350 330 352" fill="none" stroke="#FF9F3D" stroke-width="6" stroke-linecap="round"/>
+        <rect x="28" y="56" width="120" height="270" rx="10" fill="url(#plate)"/>
+        <g stroke="#6D7180" stroke-width="3"><circle cx="112" cy="120" r="19" fill="#3DDC84"/><circle cx="112" cy="191" r="19" fill="#FF8FB1"/><circle cx="112" cy="262" r="19" fill="#FF9F3D"/></g>
+        <g fill="#15161A"><circle cx="112" cy="120" r="8"/><circle cx="112" cy="191" r="8"/><circle cx="112" cy="262" r="8"/></g>
+        <g font-size="15" fill="#23252C" font-weight="700"><text x="42" y="125">前置</text><text x="42" y="196">麥克風</text><text x="42" y="267">C/SUB</text></g>
+        <g>
+          <rect x="296" y="26" width="84" height="132" rx="8" fill="url(#box)"/><circle cx="338" cy="62" r="14" fill="#0E0F13" stroke="#5B5D68" stroke-width="3"/><circle cx="338" cy="114" r="28" fill="#0E0F13" stroke="#5B5D68" stroke-width="4"/><circle cx="338" cy="114" r="9" fill="#3A3C45"/>
+          <rect x="432" y="26" width="84" height="132" rx="8" fill="url(#box)"/><circle cx="474" cy="62" r="14" fill="#0E0F13" stroke="#5B5D68" stroke-width="3"/><circle cx="474" cy="114" r="28" fill="#0E0F13" stroke="#5B5D68" stroke-width="4"/><circle cx="474" cy="114" r="9" fill="#3A3C45"/>
+          <rect x="318" y="252" width="198" height="176" rx="12" fill="url(#box)"/><circle cx="417" cy="340" r="68" fill="#0E0F13" stroke="#5B5D68" stroke-width="6"/><circle cx="417" cy="340" r="24" fill="#3A3C45"/>
+        </g>
+        <g font-size="17" fill="#F4F4F5" font-weight="500" text-anchor="middle"><text x="406" y="188">主喇叭</text><text x="417" y="456">主動式 SUB</text></g>
+      </svg>
+      <figcaption>前置輸出通常是綠色，C/SUB 通常是橘色。只有三個孔的主機板，C/SUB 常跟粉紅色的麥克風孔共用，以說明書為準。</figcaption>
+    </figure>
+  </div>
+</section><section class="wrap guide" id="guide">
+ <div class="eyebrow">SETUP　 /　 第一次使用</div><h2>從接線到第一首歌</h2>
+ <div class="instructions">
+ <div><h3>01　接上主喇叭和 SUB</h3><p>先把主動式 SUB 背面的 GAIN 轉到最小。主喇叭接前置輸出，重低音接 C/SUB。使用 3.5 mm 轉雙 RCA 時，一路是中置，一路是 SUB，請確認接到重低音那一路。</p></div>
+ <div><h3>02　設定 Windows</h3><p>在「聲音」的「播放」選擇喇叭，按「設定」，選 5.1 或 7.1。確認啟用重低音，將「左前和右前」勾為全音域，讓 Prismix 處理分頻。</p></div>
+ <div><h3>03　連接 Equalizer APO</h3><p>安裝 <a href="https://sourceforge.net/projects/equalizerapo/">Equalizer APO</a>，勾選剛才的播放裝置，重新開機。打開 Prismix，按「連接 Equalizer APO」，確認右上角亮綠燈並顯示 5.1 或 7.1。</p></div>
+ <div><h3>04　設定 SUB 的音量</h3><p>低通旋鈕轉到最高頻率，有 LFE 模式就切到 LFE。先用小音量確認接線。將 SUB 範圍設為 −12～0 dB、推桿設在 0 dB。用平常會用的音量和 EQ，從最小慢慢調高背面的 GAIN。以後用軟體往下調。</p><p>SUB 範圍只限制推桿。低音、EQ 和 MASTER 再提高，實際音量也會變大。</p></div>
+ </div>
+ <div id="keys"><h3>有巨集鍵盤嗎？</h3><p>從齒輪打開「使用巨集鍵盤」。用鍵盤原廠軟體照著設定視窗填入訊號，再用「巨集鍵盤測試」逐一核對，最後指定每個位置的功能。</p>
+ <details><summary>查看旋鈕和按鍵的訊號</summary><p>從左到右，每顆旋鈕依序是左轉、按下、右轉。左旋鈕用 F13～F15，中間用 F16～F18，右邊用 F19～F21。九顆按鍵依序先送 F24，接著在 250 毫秒內送 F13～F21 的其中一個。</p><p>部分遊戲會攔截快捷鍵。鍵盤如果支援自訂 Consumer Code，可依照上述順序填入 0x120～0x131。一般鍵盤則到齒輪的「快捷鍵」直接設定。</p></details><a class="next" href="demo.html#pad">試玩虛擬巨集鍵盤 <span aria-hidden="true">→</span></a></div></section><section class="spec" id="spec">
+  <div class="wrap split">
+    <div>
+      <h2>規格</h2>
+      <dl>
+        <div><dt>FRONT、SUB 音量</dt><dd>12 dB 範圍，每格 0.5 dB</dd></div>
+        <div><dt>低音／中音／高音</dt><dd>200 Hz、1 kHz、4 kHz，各 ±6 dB</dd></div>
+        <div><dt>EQ</dt><dd>10 段，各 ±12 dB，三個可命名的模式，板模數量不限</dd></div>
+        <div><dt>分頻</dt><dd>40 到 200 Hz，每格 5 Hz，24 dB／八度</dd></div>
+        <div><dt>調一下的處理時間</dt><dd>開發機實測 2 到 4 ms，不含 Equalizer APO 套用和系統緩衝</dd></div>
+        <div><dt>系統</dt><dd>Windows 10／11 64 位元，5.1 或 7.1 類比輸出</dd></div>
+        <div><dt>另外需要</dt><dd><a href="https://sourceforge.net/projects/equalizerapo/" rel="noopener">Equalizer APO</a>，免費，由它處理聲音</dd></div>
+      </dl>
+    </div>
+    <div class="faq">
+      <h2>常見問題</h2>
+      <details open><summary>Prismix 關掉後，設定還在嗎？</summary><p>在。聲音由 Equalizer APO 處理，Prismix 負責控制它，關掉後會照最後的設定繼續播放。第一次執行後，Prismix 會跟著 Windows 啟動，縮在系統匣裡，不需要可以關掉。</p></details>
+      <details><summary>EQ 拉滿會弄壞喇叭嗎？</summary><p>開得很大聲時有可能。訊號不會超過數位滿格，多出來的會被 Windows 壓下來，鼓點會變扁，但平均音量會高很多，喇叭的負擔也跟著變大。拉滿前先把 MASTER 轉小。一直亮 PEAK，就把那一路降低或少加強一點。</p></details>
+      <details><summary>會自己改我的音量嗎？</summary><p>不會。你調好的 FRONT、SUB 不會自己變，加強低音也不會偷偷把 SUB 轉小。訊號頂到滿格時，只會亮燈提醒。只有一個固定的 -3 dB，是留給聲道混音用的，不會跟著任何設定改變。</p></details>
+      <details><summary>分頻點該選多少？</summary><p>從主喇叭的低音單體大小開始：3 到 4 吋約 100 Hz，5 到 6.5 吋約 80 Hz，8 吋以上約 60 Hz。男聲像從 SUB 冒出來，就再往下調。</p></details>
+      <details><summary>為什麼某個播放軟體不受控制？</summary><p>它可能開了獨佔模式（WASAPI Exclusive 或 ASIO），會跳過 Equalizer APO，也就跳過分頻和 SUB 音量。關掉獨佔模式就會恢復。</p></details>
+      <details><summary>可以用在整套 5.1 環繞喇叭嗎？</summary><p>不適合。它是給 2.1 用的，環繞和中置聲道會混進主喇叭。</p></details>
+    </div>
+  </div>
+</section><section class="end" id="download">
+  <div class="wrap">
+    <h2>下載準備中</h2>
+    <p>1.1.1　／　三個模式統一保留 3 dB 混音空間。</p><p>目前 1.1.1 版裝在作者自己的 2.1 音響上使用，安裝檔整理好就會放上來。</p>
+    <a class="btn main" href="demo.html">先玩網頁版</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="image/mark.svg" alt="" width="24" height="24">Prismix</a>
+    <p>Prismix 不隸屬於 Equalizer APO 專案。網頁裡的音樂由瀏覽器即時合成。</p>
+    <a href="../index.html">Kai AI Workshop</a>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

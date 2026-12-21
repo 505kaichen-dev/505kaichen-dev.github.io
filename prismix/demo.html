@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F13">
+<title>互動體驗 · Prismix</title>
+<meta name="description" content="在瀏覽器試聽分頻和 EQ，轉動虛擬巨集鍵盤，看看聲音怎麼走。">
+<meta property="og:title" content="互動體驗 · Prismix">
+<meta property="og:description" content="在瀏覽器試聽分頻和 EQ，轉動虛擬巨集鍵盤，看看聲音怎麼走。">
+<meta property="og:image" content="https://505kaichen-dev.github.io/prismix/image/cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="image/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+  <script defer src="prism.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body id="top" data-page="demo">
+
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="Prismix 首頁"><img src="image/mark.svg" alt="" width="28" height="28">Prismix</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">選單 <span aria-hidden="true">☰</span></button>
+ <nav id="links" aria-label="主選單"><a href="index.html">產品首頁</a><a href="story.html">開發故事</a><a href="listening.html">使用情境</a><a href="demo.html" aria-current="page">互動體驗</a><a href="eq.html">EQ 板模</a><a href="support.html">下載與支援</a><a class="home" href="../index.html">回主站 ↗</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap intro"><div class="eyebrow">INTERACTIVE　 /　 互動體驗</div><h1>先不用安裝，直接聽聽看。</h1><p>先把音量轉小，再按播放。這裡用瀏覽器合成音樂，模擬分頻與 EQ，混成兩聲道試聽。</p></div><div class="wrap studio"><div class="switches pick" role="group" aria-label="切換內容"><button type="button" data-pick="try" aria-controls="try">調音面板</button><button type="button" data-pick="pad" aria-controls="pad">巨集鍵盤</button><button type="button" data-pick="path" aria-controls="path">聲音怎麼走</button><button type="button" data-pick="limit" aria-controls="limit">SUB 範圍</button></div>
+<div class="bar" role="group" aria-label="播放與示範">
+      <button class="btn main" type="button" data-play><span data-play-text>播放聲音</span></button>
+      <div class="seg" role="group" aria-label="聲音來源">
+        <button type="button" data-src="band" aria-pressed="true">樂團</button>
+        <button type="button" data-src="low" aria-pressed="false">只有低音</button>
+        <button type="button" data-src="noise" aria-pressed="false">粉紅噪音</button>
+      </div>
+      <div class="seg demo"><span>示範調法</span><button data-preset="flat">全部歸零</button><button data-preset="voice">人聲往前</button><button data-preset="night">夜間補償</button><button data-preset="boost">低音加強</button><button data-preset="max">全部拉滿</button></div>
+    </div>
+<p class="hint" id="status" role="status"></p></div><section class="try" id="try" aria-labelledby="try-t">
+  <div class="wrap">
+    <h2 id="try-t" class="sr">互動面板</h2>
+    <div class="bench">
+      <div class="app" id="panel" role="group" aria-label="Prismix 面板模擬">
+        <div class="app-top"><strong>Prismix</strong><span class="ok"><i></i>5.1</span></div>
+
+        <h3>輸出</h3>
+        <div class="row">
+          <label for="r-front">FRONT 主喇叭</label><span class="peak" id="peak-front" aria-live="off">PEAK</span><output data-o="front"></output>
+          <input id="r-front" type="range" data-k="front" min="-12" max="0" step="0.5">
+          <div class="ticks" data-ticks="front"><i>-12</i><i>-6</i><i>0</i></div>
+          <button type="button" data-mute="front" aria-pressed="false" aria-label="FRONT 靜音">靜音</button>
+        </div>
+        <div class="row">
+          <label for="r-sub">SUB 重低音</label><span class="peak" id="peak-sub" aria-live="off">PEAK</span><output data-o="sub"></output>
+          <input id="r-sub" type="range" data-k="sub" min="-12" max="0" step="0.5">
+          <div class="ticks" data-ticks="sub"><i>-12</i><i>-6</i><i>0</i></div>
+          <button type="button" data-mute="sub" aria-pressed="false" aria-label="SUB 靜音">靜音</button>
+        </div>
+        <div class="row">
+          <label for="r-master">MASTER 總音量</label><output data-o="master"></output>
+          <input id="r-master" type="range" data-k="master" min="0" max="100" step="2">
+          <div class="ticks"><i>0</i><i>50</i><i>100</i></div>
+          <button type="button" data-mute="master" aria-pressed="false" aria-label="MASTER 靜音">靜音</button>
+        </div>
+
+        <h3>音色</h3>
+        <div class="tone">
+          <div><label for="r-bass">低音 <output data-o="bass"></output></label><input id="r-bass" type="range" data-k="bass" min="-6" max="6" step="0.5" data-mid></div>
+          <div><label for="r-mid">中音 <output data-o="mid"></output></label><input id="r-mid" type="range" data-k="mid" min="-6" max="6" step="0.5" data-mid></div>
+          <div><label for="r-treble">高音 <output data-o="treble"></output></label><input id="r-treble" type="range" data-k="treble" min="-6" max="6" step="0.5" data-mid></div>
+          <button type="button" id="tone-reset">歸零</button>
+        </div>
+
+        <h3>EQ <em class="by" id="bypass"></em></h3>
+        <div class="modes" role="group" aria-label="EQ 模式，再按一次目前的模式會關閉 EQ">
+          <button type="button" data-mode="0">音樂</button><button type="button" data-mode="1">電影</button><button type="button" data-mode="2">遊戲</button>
+        </div>
+
+        <h3>低音管理</h3>
+        <div class="steps">
+          <div><span>分頻</span><button type="button" data-step="cross" data-d="-5" aria-label="分頻降低">−</button><output data-o="cross"></output><button type="button" data-step="cross" data-d="5" aria-label="分頻提高">+</button></div>
+          <div><span>SUB 範圍</span><button type="button" data-step="limit" data-d="-1" aria-label="SUB 範圍往下">−</button><output data-o="limit"></output><button type="button" data-step="limit" data-d="1" aria-label="SUB 範圍往上">+</button></div>
+        </div>
+      </div>
+
+      <div class="scope">
+        <div class="graph">
+          <canvas id="graph" role="img" aria-label="主喇叭和 SUB 的頻率響應，播放時後面會顯示即時頻譜"></canvas>
+          <ul class="key"><li class="k-front">FRONT</li><li class="k-sub">SUB</li></ul>
+        </div>
+        <div class="eq" id="eq" role="group" aria-label="10 段 EQ"></div>
+        <div class="store"><p id="store-note" role="status"></p><button type="button" id="store">儲存</button></div>
+        <p class="fine">10 段 EQ，每段 ±12 dB，點兩下歸零。系統會補償相鄰頻段的重疊。<br>網頁模擬把 FRONT 和 SUB 混成兩聲道播放，MASTER 只控制這個網頁，「儲存」只會更新本頁的模式，重新整理後重設。</p>
+      </div>
+    </div>
+  </div>
+</section><section class="pad" id="pad" aria-labelledby="pad-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="pad-t">試轉三顆旋鈕</h2>
+      <p>切換配置，試著在畫面上調整分頻、音量或音色。下排的上一首和下一首會切換試聽訊號。</p>
+    </div>
+    <div class="switches layouts" role="group" aria-label="旋鈕配置"><button data-layout="0">我的日常</button><button data-layout="1">音響測試</button><button data-layout="2">傳統音色</button></div><p class="hint">左右拖動或按方向鍵。按下音量旋鈕可靜音，按分頻回到 80 Hz，按音色回到 0 dB。</p><div class="desk">
+      <div class="screen">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2348"/><stop offset="1" stop-color="#D9668A"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8567F"/><stop offset="1" stop-color="#1A1F3D"/></linearGradient>
+          </defs>
+          <rect width="640" height="232" fill="url(#sky)"/>
+          <circle cx="430" cy="196" r="46" fill="#FFD9A0"/>
+          <path d="M0 214 C60 176 104 188 150 160 C190 136 232 168 276 178 C330 190 360 206 430 208 C510 210 560 178 640 190 V240 H0Z" fill="#5A3B72"/>
+          <path d="M0 232 C80 196 130 214 190 206 C260 198 300 226 372 228 C470 232 560 212 640 222 V250 H0Z" fill="#38284F"/>
+          <rect y="230" width="640" height="130" fill="url(#sea)"/>
+          <path d="M398 238h64M384 250h92M404 264h52M390 280h80M412 298h38" stroke="#FFD9A0" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+          <path d="M150 268 l70 0 l-12 18 h-46z" fill="#14121F"/><path d="M184 262 V206 L214 258Z" fill="#F0E6DC"/><path d="M180 262 V216 L160 258Z" fill="#C9B9BE"/>
+          <rect width="640" height="26" fill="#000"/><rect y="334" width="640" height="26" fill="#000"/>
+        </svg>
+        <div class="osd" id="osd" role="status"><div><span id="osd-t"></span><b id="osd-v"></b></div><i><u id="osd-b"></u></i></div>
+      </div>
+      <div class="device" role="group" aria-label="巨集鍵盤模擬">
+        <div class="knobs">
+          <div class="knob" data-knob="front" role="slider" tabindex="0" aria-label="FRONT 旋鈕"><i></i><span>FRONT</span></div>
+          <div class="knob" data-knob="sub" role="slider" tabindex="0" aria-label="SUB 旋鈕"><i></i><span>SUB</span></div>
+          <div class="knob big" data-knob="master" role="slider" tabindex="0" aria-label="MASTER 旋鈕"><i></i><span>MASTER</span></div>
+        </div>
+        <div class="keys">
+          <button type="button" data-act="bass" data-d="0.5">低音 +</button><button type="button" data-act="mid" data-d="0.5">中音 +</button><button type="button" data-act="treble" data-d="0.5">高音 +</button>
+          <button type="button" data-act="bass" data-d="-0.5">低音 −</button><button type="button" data-act="mid" data-d="-0.5">中音 −</button><button type="button" data-act="treble" data-d="-0.5">高音 −</button>
+          <button type="button" data-act="prev">上一首</button><button type="button" data-act="play">播放</button><button type="button" data-act="next">下一首</button>
+        </div>
+      </div>
+    </div>
+    <div class="three small">
+      <p><b>平常我這樣用</b>左邊調分頻，中間調 SUB，右邊調總音量。只有測試音響才會把左邊換成 FRONT。</p>
+      <p><b>每個鍵的功能自己選</b>切換模式、調分頻也可以放上去。Prismix 會寫出每個位置該送出哪個鍵，用鍵盤附的軟體照著填，再按一遍測試就知道對不對。</p>
+      <p><b>沒有巨集鍵盤也行</b>在「快捷鍵」指定 <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F1</kbd> 這類組合，縮到系統匣照樣有效。</p>
+    </div>
+  </div>
+</section><section class="path" id="path" aria-labelledby="path-t">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="path-t">聲音照這個順序走</h2>
+      <p>跟一組獨立的音響一樣，先混音、調音色，最後才分給喇叭。切回調音面板修改設定，這裡的圖也會跟著變。</p>
+    </div>
+    <ol class="rack">
+      <li><h3>混音</h3><p>5.1 電影和遊戲的中置、環繞聲先混進左右兩邊，對白不會不見。電影模式的對白稍微大聲，遊戲模式的環繞聲稍微大聲。</p><svg id="u-mix" viewBox="0 0 320 88" aria-hidden="true"></svg></li>
+      <li><h3>低音／中音／高音</h3><p>像 DAC 或前級上的三顆旋鈕，各 ±6 dB。三個模式共用，關掉 EQ 也照樣作用。</p><svg id="u-tone" viewBox="0 0 320 88" aria-hidden="true"></svg></li>
+      <li><h3>10 段 EQ</h3><p>31 Hz 到 16 kHz，各 ±12 dB。三個模式各記一組，名稱自己取，再按一次就是 Bypass。</p><svg id="u-eq" viewBox="0 0 320 88" aria-hidden="true"></svg></li>
+      <li><h3>分頻</h3><p>每八度 24 dB 的 Linkwitz-Riley 分頻，40 到 200 Hz，每格 5 Hz。SUB 背面的低通旋鈕開到最大就好。</p><svg id="u-cross" viewBox="0 0 320 88" aria-hidden="true"></svg></li>
+      <li><h3>FRONT 和 SUB</h3><p>各有自己的音量和靜音，刻度一樣，好比較。SUB 的範圍可以整段上下移。</p><svg id="u-out" viewBox="0 0 320 88" aria-hidden="true"></svg></li>
+      <li><h3>MASTER</h3><p>最後用 Windows 總音量一起控制兩路。網頁示範只調整這個頁面的音量。</p><svg id="u-master" viewBox="0 0 320 88" aria-hidden="true"></svg></li>
+    </ol>
+  </div>
+</section><section class="limit" id="limit" aria-labelledby="limit-t">
+  <div class="wrap split">
+    <div>
+      <h2 id="limit-t">SUB 的 12 dB，<br>由你決定放在哪裡。</h2>
+      <p>SUB 的推桿一次管 12 dB，「SUB 範圍」決定這 12 dB 落在哪裡。調範圍，整段一起往上或往下移，目前音量只有超出範圍時，才會移到最近的一端。</p>
+      <p>低音和 EQ 加強會照實再加上去，不算在範圍裡。訊號真的頂到數位滿格，PEAK 燈會亮。</p>
+      <label class="push" for="lim"><span>SUB 範圍</span><output id="lim-v"></output></label>
+      <input id="lim" type="range" min="-12" max="0" step="1" value="0">
+      <label class="push" for="vol"><span>SUB 音量</span><output id="vol-v"></output></label>
+      <input id="vol" type="range" min="-12" max="0" step="0.5" value="-6">
+      <p class="care"><b>最後一道保護還是 SUB 自己的旋鈕。</b>SUB 音量由 Equalizer APO 執行，萬一它在 Windows 大更新後失效，這裡的設定也會跟著失效。SUB 的旋鈕請從最小開始，慢慢調到平常能接受的音量。</p>
+    </div>
+    <div class="tower" aria-hidden="true">
+      <div class="tube"><i id="t-range"></i><b id="t-sub"></b><span class="right top" id="n-top"></span><span class="right" id="n-low"></span><span class="left" id="n-sub"></span></div>
+    </div>
+  </div>
+</section><div class="wrap tail"><a class="next" href="eq.html">試聽 12 組 EQ 板模 <span aria-hidden="true">→</span></a></div>
+</main>
+<button class="stop" type="button" data-play>■　停止試聽</button>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="image/mark.svg" alt="" width="24" height="24">Prismix</a>
+    <p>Prismix 不隸屬於 Equalizer APO 專案。網頁裡的音樂由瀏覽器即時合成。</p>
+    <a href="../index.html">Kai AI Workshop</a>
+  </div>
+</footer>
+
+
+
+</body>
+</html>
